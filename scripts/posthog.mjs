@@ -385,6 +385,14 @@ export async function fetchPostHog() {
   const days = first ? FIRST_DAYS : backfill ? Math.max(RECENT_DAYS, BACKFILL_DAYS) : RECENT_DAYS;
   const from = addDays(today, -days + 1);
   const q = queries(days);
+  // Ask for the left-out ids once and write them into every query as a list (2026-11-28): as a subquery inside each
+  // query, daily kept hitting PostHog's max execution time (HTTP 504 most nights since 11-22); with the list it takes
+  // about a second. If the ids query fails, the queries keep the subquery
+  try {
+    const ids = (await query(project, key, 'leftOutIds', LEFT_OUT_IDS)).map((r) => `'${String(r.distinct_id).replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`);
+    const list = ids.length ? ids.join(', ') : `''`;
+    for (const name of Object.keys(q)) q[name] = q[name].split(LEFT_OUT_IDS).join(list);
+  } catch (e) { log(`left-out ids: ${scrub(e.message)}; queries keep the subquery`); }
   try {
     const rows = {};
     const missed = [];
