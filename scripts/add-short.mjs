@@ -10,7 +10,12 @@
 //   SLOT=am is retired (Alex 2026-11-27: no 7 AM slot); use noon, SLOT=pm or SLOT=evening
 //   SLOT=evening node scripts/add-short.mjs ... # the 6 PM slot (features/, posts from 6 PM Chicago in place of a feature Reel)
 //   ONLY=icu,rn node scripts/add-short.mjs ...   # only these brands (each brand can have its own date)
+//
+// The video goes to ../basics-social-videos/<brand>/<slug>.mp4 with video_url.txt here, never reel.mp4 in this repo
+// (2026-11-29: this repo's Pages site passed 12 GB and stopped deploying on Nov 28, so new reel.mp4 files never went
+// online). Commit and push basics-social-videos FIRST, then this repo.
 import fs from 'node:fs';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
@@ -58,7 +63,15 @@ for (const brand of Object.keys(BRANDS)) {
   if (!cap) { console.log(`${brand}: no INSTAGRAM REELS caption found; skipped`); continue; }
   const dest = path.join(ROOT, brand, slug);
   fs.mkdirSync(dest, { recursive: true });
-  fs.copyFileSync(video, path.join(dest, 'reel.mp4'));
+  // Host the video in basics-social-videos; a different video already under this slug gets the slot in its name
+  const VIDEOS = path.join(path.dirname(path.dirname(path.dirname(new URL(import.meta.url).pathname))), 'basics-social-videos');
+  const sha = (f) => crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex');
+  let name = `${slug}.mp4`;
+  if (fs.existsSync(path.join(VIDEOS, brand, name)) && sha(path.join(VIDEOS, brand, name)) !== sha(video)) name = `${slug}-${ROOT}.mp4`;
+  fs.mkdirSync(path.join(VIDEOS, brand), { recursive: true });
+  fs.copyFileSync(video, path.join(VIDEOS, brand, name));
+  fs.writeFileSync(path.join(dest, 'video_url.txt'), `https://alexgateley.github.io/basics-social-videos/${brand}/${encodeURIComponent(name)}\n`);
+  fs.rmSync(path.join(dest, 'reel.mp4'), { force: true });
   fs.writeFileSync(path.join(dest, 'caption.txt'), cap + '\n');
   const cover = path.join(src, 'short - cover.png');
   if (fs.existsSync(cover)) {
