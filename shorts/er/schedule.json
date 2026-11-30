@@ -25,5 +25,11 @@
   "2026-12-15": "vs-stridor-or-wheeze",
   "2026-12-16": "vs-seizure-or-syncope",
   "2026-12-17": "vs-adenosine-or-diltiazem",
-  "2026-12-18": "vs-d10-or-d50"
+  "2026-12-18": "vs-d10-or-d50",
+  "2026-12-21": "vs-acetaminophen-or-ibuprofen",
+  "2026-12-22": "vs-mannitol-or-hypertonic-saline",
+  "2026-12-23": "vs-hypoglycemia-or-hyperglycemia",
+  "2026-12-24": "vs-open-angle-or-angle-closure-glaucoma",
+  "2026-12-25": "vs-labetalol-or-nicardipine",
+  "2026-12-28": "vs-true-labor-or-false-labor"
 }
