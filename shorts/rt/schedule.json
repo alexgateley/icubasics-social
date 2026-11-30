@@ -21,5 +21,10 @@
   "2026-12-09": "vent-modes-peak-high-tube-or-lungs",
   "2026-12-10": "vent-modes-ac-simv-or-pressure-support",
   "2026-12-11": "vent-modes-asthma-on-the-vent-bp-falling",
-  "2026-12-12": "vent-modes-ready-for-the-breathing-trial"
+  "2026-12-12": "vent-modes-ready-for-the-breathing-trial",
+  "2026-12-13": "vs-chf-or-copd",
+  "2026-12-14": "vs-stridor-or-wheeze",
+  "2026-12-15": "vs-albuterol-or-salmeterol",
+  "2026-12-16": "vs-nebulizer-or-inhaler-with-a-spacer",
+  "2026-12-17": "vs-simple-mask-or-non-rebreather"
 }
