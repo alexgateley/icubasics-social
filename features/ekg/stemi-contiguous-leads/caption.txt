@@ -1,0 +1,7 @@
+🫀 CET practice: which leads are neighbors?
+STEMI = new ST elevation in two contiguous leads (two leads looking at the same wall).
+II, III, aVF: inferior. V1-V4: septum and anterior. I, aVL, V5, V6: lateral.
+Chest pain? 12-lead within 10 minutes, then straight to the provider.
+💬 Comment STEMI and I'll DM you the free STEMI cheat sheet.
+By Alex G, BSN, RN, CEN, CCRN, CMC, NREMT-P. Education only; follow your institution's protocols.
+#ekgtech #ekgtechnician #cet #ecg #cardiactech
