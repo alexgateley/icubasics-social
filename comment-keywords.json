@@ -479,7 +479,12 @@
       "icu": "/",
       "rn": "/",
       "medic": "/",
-      "rt": "https://icubasics.com/"
+      "rt": "https://icubasics.com/",
+      "er": "/",
+      "ekg": "/",
+      "np": "/",
+      "pharm": "/",
+      "lab": "/"
     }
   },
   "slugs": {

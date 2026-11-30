@@ -57,9 +57,9 @@ const ACCOUNTS = [
   // rt, er, ekg, np, pharm, lab: system-user tokens (graph.facebook.com); only the ones with dms: true send (see the top)
   { account: 'rt', suffix: '_RT', userId: '17841480403371899', handle: 'respiratorytherapybasics', dms: true },
   { account: 'er', suffix: '_ER', userId: '17841479868648523', handle: 'theerbasics', dms: true },
-  { account: 'ekg', suffix: '_EKG', userId: '17841458933751960', handle: 'ekgtechbasics', dms: true, paused: true },
-  { account: 'np', suffix: '_NP', userId: '17841445521547936', handle: 'npbasics', dms: true, paused: true },
-  { account: 'pharm', suffix: '_PHARM', userId: '17841455056336896', handle: 'pharmtechbasics', dms: true, paused: true },
+  { account: 'ekg', suffix: '_EKG', userId: '17841458933751960', handle: 'ekgtechbasics', dms: true },
+  { account: 'np', suffix: '_NP', userId: '17841445521547936', handle: 'npbasics', dms: true },
+  { account: 'pharm', suffix: '_PHARM', userId: '17841455056336896', handle: 'pharmtechbasics', dms: true },
   { account: 'lab', suffix: '_LAB', userId: '17841453290927626', handle: 'medlabbasics', dms: true },
 ].filter((a) => !process.env.ACCOUNTS || process.env.ACCOUNTS.split(',').includes(a.account))
   // paused: Instagram shows the profile as unavailable (2026-11-18); skip until it is back
