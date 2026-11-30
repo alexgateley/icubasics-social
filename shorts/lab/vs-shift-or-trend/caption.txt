@@ -1,0 +1,6 @@
+🧪 ASCP practice: shift or trend?
+Shift: an abrupt change, then control points stay on one side of the mean. Ask what just changed: new reagent, calibration, maintenance.
+Trend: points creep one way, run after run. Ask what's wearing out. Both are systematic error: fix it before patient results go out.
+Comment APP for the app link 👇
+By Alex G, BSN, RN, CEN, CCRN, CMC, NREMT-P. Education only; follow your laboratory's procedures.
+#medlabscientist #medicallaboratoryscientist #mls #ascp #labtech
