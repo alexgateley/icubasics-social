@@ -277,12 +277,22 @@ async function publishScheduled(kindName) {
   const urlFile = path.join(brandDir, folder, 'video_url.txt');
   const video_url = fs.existsSync(urlFile) ? fs.readFileSync(urlFile, 'utf8').trim() : `${base}/${brandDir}/${folder}/reel.mp4`;
   const params = { media_type: 'REELS', video_url, caption, share_to_feed: 'true' };
-  if (fs.existsSync(path.join(brandDir, folder, 'cover.jpg'))) params.cover_url = `${base}/${brandDir}/${folder}/cover.jpg`;
+  // Cover: this repo's own Pages site stopped deploying on Nov 28 (over 12 GB), so a cover added since then is not
+  // online here. Use the cover hosted beside the video (<video>.jpg in basics-social-videos) when there is one, then
+  // this repo's copy; if neither answers, post without a cover (Instagram picks a frame) rather than fail the post.
+  if (fs.existsSync(path.join(brandDir, folder, 'cover.jpg'))) {
+    const candidates = [fs.existsSync(urlFile) ? video_url.replace(/\.mp4$/, '.jpg') : null, `${base}/${brandDir}/${folder}/cover.jpg`].filter(Boolean);
+    for (const c of candidates) {
+      if (dryRun) { params.cover_url = c; break; }
+      const head = await fetch(c, { method: 'HEAD' }).catch(() => null);
+      if (head?.ok) { params.cover_url = c; break; }
+    }
+    if (!params.cover_url) console.log(`::warning::No cover online for ${folder}; posting without one.`);
+  }
   console.log(`Posting ${brand} ${date} ${label} (${folder})\n  ${video_url}`);
   if (dryRun) { console.log(`DRY RUN: not calling the API.\n${caption}`); return; }
 
   await assertReachable(video_url);
-  if (params.cover_url) await assertReachable(params.cover_url);
   const { id: creationId } = await api(`${userId}/media`, params);
   await waitForContainer(creationId, 60, 5000);
   const { id: mediaId } = await api(`${userId}/media_publish`, { creation_id: creationId });
