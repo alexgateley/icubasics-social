@@ -76,6 +76,8 @@ for (const brand of Object.keys(BRANDS)) {
   const cover = path.join(src, 'short - cover.png');
   if (fs.existsSync(cover)) {
     execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '85', cover, '--out', path.join(dest, 'cover.jpg')], { stdio: 'ignore' });
+    // This repo's Pages site no longer deploys (Nov 28), so the cover is also hosted beside the video; publish.mjs uses that copy
+    fs.copyFileSync(path.join(dest, 'cover.jpg'), path.join(VIDEOS, brand, name.replace(/\.mp4$/, '.jpg')));
   }
   const schedulePath = path.join(ROOT, brand, 'schedule.json');
   const schedule = fs.existsSync(schedulePath) ? JSON.parse(fs.readFileSync(schedulePath, 'utf8')) : {};
