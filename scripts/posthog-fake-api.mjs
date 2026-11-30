@@ -24,6 +24,10 @@ function answer(name) {
     for (let n = 2; n >= 0; n--) for (const b of Object.keys(BRANDS)) for (const p of Object.keys(PLATFORMS)) rows.push([day(n), b, p, 3 + n, 40 + 5 * n, 3, 0, 1]);
     return { columns: ['day', 'brand', 'platform', 'dau', 'answers', 'quizzes_done', 'mocks_done', 'onboarded'], results: rows };
   }
+  if (name === 'milestones') {
+    for (const [b, m] of Object.entries(BRANDS)) rows.push([b, Math.round(300 * m), Math.round(60 * m), Math.round(25 * m), Math.round(8 * m)]);
+    return { columns: ['brand', 'devices', 'q50', 'q100', 'q200'], results: rows };
+  }
   if (name === 'events' || name === 'eventsPlain') {
     const r = (e, p, b, d, c, score = null) => rows.push([e, p, b, d, c, Math.round(c / 4), Math.round(c / 5), Math.round(c / 30), Math.round(c / 6), Math.round(c / 15), score]);
     for (const [e, c] of [['question_answered', 13872], ['answer_rated', 3744], ['app_opened', 1241], ['onboarding_completed', 147], ['rate_link_opened', 12]]) r(e, 'ios', 'rn', '', c);

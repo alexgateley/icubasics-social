@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { SITE_SOURCE_INPUT, SOURCE, queries, LEFT_OUT_RULE, LEFT_OUT_IDS, NOT_LEFT_OUT, STARTED, REACHED5, LEFT_OUT_HAVING, leftOutReason, keepSaved } from './posthog.mjs';
+import { SITE_SOURCE_INPUT, SOURCE, queries, LEFT_OUT_RULE, LEFT_OUT_IDS, NOT_LEFT_OUT, STARTED, REACHED5, LEFT_OUT_HAVING, leftOutReason, keepSaved, milestoneRow } from './posthog.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
@@ -146,7 +146,7 @@ test('left-out rule: the SQL is built from the same rule and every app number us
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'posthog-test-'));
   const r = spawnSync(process.execPath, ['--import', path.join(here, 'posthog-fake-api.mjs'), path.join(here, 'posthog.mjs')], { encoding: 'utf8', timeout: 30000, env: { ...process.env, ANALYTICS_DIR: dir } });
   assert.equal(r.status, 0, r.stdout + r.stderr);
-  assert.match(r.stdout, /posthog-fake-api: 7 queries asked/);
+  assert.match(r.stdout, /posthog-fake-api: 9 queries asked/);
   const apps = fs.readFileSync(path.join(dir, 'posthog.jsonl'), 'utf8').split('\n').filter(Boolean).map((l) => JSON.parse(l)).filter((l) => l.kind === 'app');
   const rnWeb = apps.find((l) => l.brand === 'rn' && l.platform === 'web');
   assert.deepEqual([rnWeb.leftOut, rnWeb.leftOutOwn], [2, 1]);
@@ -205,19 +205,38 @@ test('a query that fails keeps its saved numbers instead of writing zeros', () =
   assert.match(JSON.parse(fs.readFileSync(path.join(dir, 'posthog-state.json'), 'utf8')).message, /newUsers not answered tonight/);
 });
 
-test('the one-time backfill widens the window once, with the same 7 queries, and only marks itself done when every query worked', () => {
+test('the one-time backfill widens the window once, with the same 9 queries (the left-out ids and the milestones included), and only marks itself done when every query worked', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'posthog-test-'));
   fs.writeFileSync(path.join(dir, 'posthog.jsonl'), '');
   fs.writeFileSync(path.join(dir, 'posthog-state.json'), '{}');
   const run = (extra = {}) => spawnSync(process.execPath, ['--import', path.join(here, 'posthog-fake-api.mjs'), path.join(here, 'posthog.mjs')], { encoding: 'utf8', timeout: 30000, env: { ...process.env, ANALYTICS_DIR: dir, ...extra } });
   const st = () => JSON.parse(fs.readFileSync(path.join(dir, 'posthog-state.json'), 'utf8'));
   let r = run({ POSTHOG_FAKE_FAIL_QUERY: 'weekly' });
-  assert.match(r.stdout, /7 queries asked/);
+  assert.match(r.stdout, /9 queries asked/);
   assert.equal(st().backfill, undefined);
   assert.equal(st().from, new Date(Date.parse(`${st().to}T12:00:00Z`) - 62 * 86400000).toISOString().slice(0, 10));
   r = run();
-  assert.match(r.stdout, /7 queries asked/);
+  assert.match(r.stdout, /9 queries asked/);
   assert.equal(st().backfill, 'left-out-2026-11-24');
   r = run();
   assert.equal(st().from, new Date(Date.parse(`${st().to}T12:00:00Z`) - 13 * 86400000).toISOString().slice(0, 10), 'back to 14 days');
+});
+
+test('question milestones: one per-device pass with the left-out flag, saved in the state and kept when it fails', () => {
+  const q = queries(14);
+  assert.ok(q.milestones.includes(`if(${LEFT_OUT_HAVING}, 1, 0) AS lo`));
+  assert.match(q.milestones, /WHERE lo = 0 GROUP BY brand/);
+  for (const n of [50, 100, 200]) assert.ok(q.milestones.includes(`countIf(n >= ${n}) AS q${n}`));
+  assert.deepEqual(milestoneRow({ brand: 'rn', devices: '12', q50: 3, q100: null, q200: 1 }), { brand: 'rn', devices: 12, q50: 3, q100: 0, q200: 1 });
+  const script = fileURLToPath(new URL('./posthog.mjs', import.meta.url));
+  const fake = fileURLToPath(new URL('./posthog-fake-api.mjs', import.meta.url));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ph-milestones-'));
+  const run = (env = {}) => spawnSync(process.execPath, ['--import', fake, script], { env: { ...process.env, ANALYTICS_DIR: dir, ...env }, encoding: 'utf8' });
+  assert.equal(run().status, 0);
+  const st = () => JSON.parse(fs.readFileSync(path.join(dir, 'posthog-state.json'), 'utf8'));
+  const first = st().milestones;
+  assert.deepEqual(first.rows.map((r) => r.brand), ['icu', 'rn', 'medic']);
+  assert.ok(first.rows.every((r) => r.devices >= r.q50 && r.q50 >= r.q100 && r.q100 >= r.q200));
+  assert.equal(run({ POSTHOG_FAKE_FAIL_QUERY: 'milestones' }).status, 0);
+  assert.deepEqual(st().milestones, first);
 });

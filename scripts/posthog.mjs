@@ -45,7 +45,8 @@
 //                        by tab, same counts; for the PostHog tab's top screens), usage (each usage event by app,
 //                        platform and detail: quiz mode, arcade game, Reference page, sheet; with prior-7-day counts,
 //                        devices and the average score), and sameHour (today, yesterday and the day before, each up to
-//                        the time of the fetch, for "today so far vs yesterday at this hour")
+//                        the time of the fetch, for "today so far vs yesterday at this hour"), and milestones (devices
+//                        per app that answered 50, 100 and 200+ questions in all; kept from the night before if it fails)
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -249,6 +250,15 @@ export const queries = (days) => {
       FROM events WHERE timestamp >= toDateTime('${addDays(today, -3)} 00:00:00') AND ${APP}
         AND toHour(toTimeZone(timestamp, '${TZ}')) * 3600 + toMinute(toTimeZone(timestamp, '${TZ}')) * 60 + toSecond(toTimeZone(timestamp, '${TZ}')) <= ${secondsNow()}
       GROUP BY day, brand, platform HAVING day >= toDate('${addDays(today, -2)}') ORDER BY day LIMIT 1000`,
+    // Question milestones (2026-11-30, Basics Social's PostHog tab): devices per app that have answered 50, 100 and 200
+    // or more questions in all, counted since the left-out rule's start (analytics began in 2026). One id per phone or
+    // browser, our own devices and bots left out like every other app number (flagged in this per-device pass, as in
+    // newUsers, since PostHog refused NOT IN inside a grouped subquery)
+    milestones: `SELECT brand, countIf(n > 0) AS devices, countIf(n >= 50) AS q50, countIf(n >= 100) AS q100, countIf(n >= 200) AS q200
+      FROM (SELECT distinct_id, argMax(properties.brand, timestamp) AS brand, countIf(event = 'question_answered') AS n,
+          if(${LEFT_OUT_HAVING}, 1, 0) AS lo
+        FROM events WHERE timestamp >= toDateTime('${R.since} 00:00:00') AND ${APP_BASE} GROUP BY distinct_id)
+      WHERE lo = 0 GROUP BY brand ORDER BY brand LIMIT 100`,
     // Every event in the last 30 days by app and platform, with 7-day, prior-7-day and 24-hour counts, devices, and a
     // detail for the usage events (Basics Social's PostHog tab, "How people use the app"): tab_opened's tab, a quiz's
     // mode, an arcade game, a Reference page (kind/id), a sheet id (PDF, share), a drill id, and a website sheet page
@@ -283,6 +293,9 @@ async function query(project, key, name, sql) {
 }
 
 const num = (v) => Number(v) || 0;
+
+/** One milestones row: devices that answered any question, and those at 50, 100 and 200 or more. */
+export const milestoneRow = (r) => ({ brand: String(r.brand ?? ''), devices: num(r.devices), q50: num(r.q50), q100: num(r.q100), q200: num(r.q200) });
 
 /** Query rows → store lines for the days fetched. */
 export function toLines({ daily, weekly, newUsers, installs, sites }) {
@@ -420,9 +433,14 @@ export async function fetchPostHog() {
       const asOf = new Date().toISOString();
       sameHour = { asOf, rows: (await query(project, key, 'sameHour', q.sameHour)).map((r) => ({ date: String(r.day).slice(0, 10), brand: r.brand, platform: r.platform, dau: num(r.dau), answers: num(r.answers), quizzesDone: num(r.quizzes_done), mocksDone: num(r.mocks_done), onboarded: num(r.onboarded) })) };
     } catch (e) { log(`same-hour comparison: ${scrub(e.message)}`); }
+    // Kept from the night before when the query fails, so the card never goes blank for a night
+    let milestones = state.milestones ?? null;
+    try {
+      milestones = { asOf: new Date().toISOString(), since: R.since, rows: (await query(project, key, 'milestones', q.milestones)).map(milestoneRow) };
+    } catch (e) { log(`question milestones: ${scrub(e.message)}; last saved tally kept`); }
     const lines = keepSaved(toLines(rows), readLines(file('posthog.jsonl')), missed);
     if (backfill && !missed.length) state.backfill = BACKFILL;
-    Object.assign(state, { status: 'ok', message: `${lines.length} lines for ${from} to ${today}${missed.length ? `; ${missed.join(', ')} not answered tonight, saved numbers kept` : ''}`, checkedAt: new Date().toISOString(), fetchedAt: new Date().toISOString(), from, to: today, project, events, screens, usage, sameHour, fake: fake || undefined });
+    Object.assign(state, { status: 'ok', message: `${lines.length} lines for ${from} to ${today}${missed.length ? `; ${missed.join(', ')} not answered tonight, saved numbers kept` : ''}`, checkedAt: new Date().toISOString(), fetchedAt: new Date().toISOString(), from, to: today, project, events, screens, usage, sameHour, milestones, fake: fake || undefined });
     save(lines, from, state);
     log(`${lines.filter((l) => l.kind === 'app').length} app lines, ${lines.filter((l) => l.kind === 'site').length} site lines, ${from} to ${today}${first ? ' (first run)' : ''}`);
     return 0;
