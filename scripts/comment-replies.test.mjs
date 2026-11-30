@@ -50,11 +50,11 @@ test('APP / LINK / FREE send the site home (the store buttons) with a natural li
   assert.equal(matchKeyword('link please'), 'APP');
   assert.equal(matchKeyword('free'), 'APP');
   assert.equal(matchKeyword('sepsis link'), 'SEPSIS');
-  assert.equal(messageFor('APP', 'rn'), "Here's your free app link for RN Basics 👇\nhttps://rnbasics.com/");
-  assert.equal(messageFor('APP', 'icu'), "Here's your free app link for ICU Basics 👇\nhttps://icubasics.com/");
-  assert.match(messageFor('APP', 'medic'), /^Here's your free app link for Medic Basics 👇\nhttps:\/\/medicbasics\.com\/$/);
-  assert.doesNotMatch(messageFor('APP', 'rn'), /free free/);
-  assert.match(messageFor('SEPSIS', 'rn'), /^Here's your free sepsis/);
+  assert.equal(messageFor('APP', 'rn'), "Here's your app link for RN Basics 👇\nhttps://rnbasics.com/");
+  assert.equal(messageFor('APP', 'icu'), "Here's your app link for ICU Basics 👇\nhttps://icubasics.com/");
+  assert.match(messageFor('APP', 'medic'), /^Here's your app link for Medic Basics 👇\nhttps:\/\/medicbasics\.com\/$/);
+  assert.doesNotMatch(messageFor('APP', 'rn'), /\bfree\b/i);
+  assert.match(messageFor('SEPSIS', 'rn'), /^Here's your sepsis/);
 });
 
 test('rt: respiratorybasics.com has no pages yet, so DMs name ICU Basics as the sister site (APP too)', () => {
@@ -126,8 +126,8 @@ test('a system-user account (EAA...) reads through graph.facebook.com; er sends 
 });
 
 test('ekg, np, pharm, lab: pages are full URLs on a sister site, and the DM names that site', () => {
-  assert.equal(messageFor('EKG', 'ekg'), "Here's your free rhythm cheat sheet on ICU Basics' site, our sister app 👇\nhttps://icubasics.com/sheets/rhythm-gallery.html\n\nEducation only; follow your institution's protocols.");
-  assert.match(messageFor('PHARM', 'pharm'), /^Here's your free drug classes cheat sheet on RN Basics' site, our sister app 👇\nhttps:\/\/rnbasics\.com\/sheets\/pharm-classes-suffixes\.html\n/);
+  assert.equal(messageFor('EKG', 'ekg'), "Here's your rhythm cheat sheet on ICU Basics' site, our sister app 👇\nhttps://icubasics.com/sheets/rhythm-gallery.html\n\nEducation only; follow your institution's protocols.");
+  assert.match(messageFor('PHARM', 'pharm'), /^Here's your drug classes cheat sheet on RN Basics' site, our sister app 👇\nhttps:\/\/rnbasics\.com\/sheets\/pharm-classes-suffixes\.html\n/);
   assert.match(messageFor('LABS', 'lab'), /on RN Basics' site.*\nhttps:\/\/rnbasics\.com\/sheets\/lab-values\.html/s);
   assert.match(messageFor('DKA', 'np'), /on ICU Basics' site.*\nhttps:\/\/icubasics\.com\/sheets\/dka-hhs\.html/s);
   assert.equal(messageFor('SEPSIS', 'ekg'), null);
@@ -188,7 +188,7 @@ test('one-word comments: the post keyword, close misspellings, never a plain "th
 });
 
 test('ctaFromCaption reads the keyword and the promise', () => {
-  assert.deepEqual(ctaFromCaption('Big text\n💬 Comment PRESSORS and I’ll DM you the free vasopressor cheat sheet.'),
-    { keyword: 'PRESSORS', word: 'PRESSORS', promise: 'the free vasopressor cheat sheet' });
+  assert.deepEqual(ctaFromCaption('Big text\n💬 Comment PRESSORS and I’ll DM you the vasopressor cheat sheet.'),
+    { keyword: 'PRESSORS', word: 'PRESSORS', promise: 'the vasopressor cheat sheet' });
   assert.equal(ctaFromCaption('No ask here'), null);
 });

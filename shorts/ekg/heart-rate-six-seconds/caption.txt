@@ -2,6 +2,6 @@
 At 25 mm/s, one big box is 0.2 s, so 30 big boxes is 6 seconds.
 Count the QRS complexes in 6 seconds and multiply by 10.
 The 300 method only works when the rhythm is regular. Irregular, like AFib? Use the six-second count.
-💬 Comment RHYTHM and I'll DM you the free rhythm cheat sheet.
+💬 Comment RHYTHM and I'll DM you the rhythm cheat sheet.
 By Alex G, BSN, RN, CEN, CCRN, CMC, NREMT-P. Education only; follow your institution's protocols.
 #ekgtech #ekgtechnician #cet #ecg #cardiactech

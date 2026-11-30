@@ -471,7 +471,7 @@
       "pharm": "https://rnbasics.com/sheets/high-alert-meds.html"
     },
     "APP": {
-      "label": "free app link",
+      "label": "app link",
       "aliases": [
         "LINK",
         "FREE"

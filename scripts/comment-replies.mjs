@@ -1,6 +1,6 @@
 // Comment-to-get for @icubasics, @rnbasicsnclex, @themedicbasics, @respiratorytherapybasics, @theerbasics, @ekgtechbasics, @npbasics, @pharmtechbasics and @medlabbasics. When someone comments a keyword from
 // comment-keywords.json on a recent Reel ("SEPSIS"), this sends them one private reply (an Instagram DM tied to
-// that comment) with the matching free page on the brand's site, and answers the comment publicly ("Sent you a
+// that comment) with the matching page on the brand's site, and answers the comment publicly ("Sent you a
 // DM 📩"). Runs ONLY on Alex's Mac (launchd/com.icubasics.comments.plist, every 10 minutes): tokens come from the
 // login keychain (the analytics tokens, scripts/setup-keychain.sh), and what was answered is kept outside this
 // public repository, because it holds commenters' comment ids.
@@ -126,8 +126,8 @@ export function matchKeyword(text, config = CONFIG, hint = null) {
   return best?.key ?? null;
 }
 
-/** What a post's caption asks for: "Comment PRESSORS and I'll DM you the free vasopressor cheat sheet." gives
- * { keyword: 'PRESSORS', word: 'PRESSORS', promise: 'the free vasopressor cheat sheet' }. keyword is null when the word
+/** What a post's caption asks for: "Comment PRESSORS and I'll DM you the vasopressor cheat sheet." gives
+ * { keyword: 'PRESSORS', word: 'PRESSORS', promise: 'the vasopressor cheat sheet' }. keyword is null when the word
  * is not a configured keyword or alias (a caption promising something no DM can send). */
 export function ctaFromCaption(caption, config = CONFIG) {
   const m = String(caption ?? '').match(/\bComment\s+["“']?([A-Za-z0-9]{2,})["”']?([^\n]*)/);
@@ -155,9 +155,9 @@ export function messageFor(key, brand, config = CONFIG) {
   const absolute = /^https?:\/\//.test(page);
   const url = absolute ? page : config.sites[brand] + page;
   const owner = absolute ? siteBrand(page, config) : brand;
-  // The site home ("/": the free app's store buttons) is not clinical content, so no protocols note; a label that
-  // already says "free" ("free app link") is not doubled
-  const what = /^free\b/i.test(def.label) ? def.label : `free ${def.label}`;
+  // The site home ("/": the app's store buttons) is not clinical content, so no protocols note. No "free" in DMs
+  // (Alex 2026-11-30): Pro starts in 2027, so a label never gets "free" added and a leading "free" is dropped
+  const what = def.label.replace(/^free\s+/i, '');
   if (page === '/') return `Here's your ${what} for ${config.brandNames[brand]} 👇\n${url}`;
   const where = owner && owner !== brand && config.sites[owner] !== config.sites[brand]
     ? `on ${config.brandNames[owner]}' site, our sister app`

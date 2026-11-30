@@ -2,6 +2,6 @@
 Days' supply = quantity ÷ amount used per day: 1 tab BID, #60 = 30 days.
 PRN? Use the maximum: 1-2 tabs q6h, #90 = 8 a day, 90 ÷ 8 = 11.25, round down to 11 days.
 Wrong days' supply means rejected claims or refills due too early.
-💬 Comment MATH and I'll DM you the free med math cheat sheet.
+💬 Comment MATH and I'll DM you the med math cheat sheet.
 By Alex G, BSN, RN, CEN, CCRN, CMC, NREMT-P. Education only; follow your institution's protocols.
 #pharmacytechnician #pharmtech #ptcb #ptce #pharmacytech

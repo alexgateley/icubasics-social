@@ -1,4 +1,4 @@
-// Adds the comment-to-get line ("💬 Comment SEPSIS and I'll DM you the free sepsis cheat sheet.") to the captions
+// Adds the comment-to-get line ("💬 Comment SEPSIS and I'll DM you the sepsis cheat sheet.") to the captions
 // of scheduled posts that have not gone out yet, using comment-keywords.json (slug → keyword → page per brand; a page
 // may be a path on the brand's site or a full URL on a sister brand's site, either way the brand gets the line).
 // A brand without a page for that keyword gets no line. Turn this on only once scripts/comment-replies.mjs is
@@ -30,7 +30,7 @@ function keywordFor(folder) {
   for (const s of [folder, folder.replace(/^rp-/, ''), folder.replace(/^(rp-)?sb-/, '')]) if (config.slugs[s]) return config.slugs[s];
   return null;
 }
-const lineFor = (key) => `${MARK}${key} and I'll DM you the free ${config.keywords[key].label}.`;
+const lineFor = (key) => `${MARK}${key} and I'll DM you the ${config.keywords[key].label}.`;
 
 /** Puts the line just above the "By Alex G" credit (or at the end), once. */
 function withLine(caption, line) {
