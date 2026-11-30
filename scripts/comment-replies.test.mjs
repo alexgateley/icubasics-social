@@ -131,13 +131,14 @@ test('ekg, np, pharm, lab: pages are full URLs on a sister site, and the DM name
   assert.match(messageFor('LABS', 'lab'), /on RN Basics' site.*\nhttps:\/\/rnbasics\.com\/sheets\/lab-values\.html/s);
   assert.match(messageFor('DKA', 'np'), /on ICU Basics' site.*\nhttps:\/\/icubasics\.com\/sheets\/dka-hhs\.html/s);
   assert.equal(messageFor('SEPSIS', 'ekg'), null);
-  assert.equal(messageFor('APP', 'lab'), null, 'no app link until the app is live');
+  assert.equal(messageFor('APP', 'lab'), "Here's your app link for MedLab Basics 👇\nhttps://medlabbasics.com/", 'MedLab is on Google Play: APP links its site home');
   assert.equal(matchKeyword('12 lead qtc'), 'QTC');
   assert.equal(matchKeyword('high alert'), 'ALERT');
   for (const b of ['ekg', 'np', 'pharm', 'lab']) {
     const pages = Object.values(config.keywords).map((d) => d[b]).filter(Boolean);
     assert.ok(pages.length >= 4, b);
-    for (const p of pages) assert.match(p, /^https:\/\/(icubasics|rnbasics|medicbasics)\.com\/\S+\.html$/, `${b} ${p}`);
+    // Cheat-sheet pages live on a sister site; APP's "/" is the brand's own home (its store buttons)
+    for (const p of pages) if (p !== config.keywords.APP[b]) assert.match(p, /^https:\/\/(icubasics|rnbasics|medicbasics)\.com\/\S+\.html$/, `${b} ${p}`);
   }
   // icu, rn and medic still use paths on their own sites
   for (const def of Object.values(config.keywords)) for (const b of ['icu', 'rn', 'medic']) if (def[b]) assert.match(def[b], /^\//);
