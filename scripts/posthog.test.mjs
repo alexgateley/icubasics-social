@@ -111,6 +111,8 @@ test('left-out rule: real people are kept, including a phone that bounced', () =
   // a phone browser that opened the web app and left
   assert.equal(leftOutReason([web('app_opened', { $os: 'iOS', $browser: 'Mobile Safari' }), web('onboarding_viewed', { $os: 'iOS', $browser: 'Mobile Safari' })]), '');
   assert.equal(leftOutReason([web('app_opened', { $os: 'Android', $browser: 'Chrome' })]), '');
+  assert.equal(leftOutReason([web('paywall_shown', { $os: 'iOS', $browser: 'Chrome iOS' })], LEFT_OUT_RULE.ownIds[0]), 'own', 'a device Alex named');
+  assert.ok(LEFT_OUT_IDS.includes(LEFT_OUT_RULE.ownIds[0]), 'named devices are in the query');
   // the phone apps send no $browser at all
   assert.equal(leftOutReason([phone('app_opened'), phone('onboarding_viewed')]), '');
   // a Mac or a Windows Chrome visit that bounced stays (only Linux and Edge on Windows count as quiet desktops)

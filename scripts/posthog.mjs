@@ -76,7 +76,7 @@ const APP_BASE = `properties.brand IN ('icu', 'rn', 'medic', 'er', 'rt', 'ekg', 
 
 // Left out of every app number (2026-11-24): our own visits and obvious bots. One rule, per device (distinct_id), over
 // its whole history since 2026-06-01. A device is left out when:
-//   own:  any event came from the Claude app's built-in browser ($browser 'Claude', used for previews), or carries
+//   own:  the device is on ownIds (named by Alex), or any event came from the Claude app's built-in browser ($browser 'Claude', used for previews), or carries
 //         internal: true (the web app's flag for our own visits, coming soon; read when present); or
 //   bot:  a web-app event (posthog-js, $lib 'web') has no $browser, or its browser or raw user agent names a crawler or
 //         an automated browser (CRAWLER_WORDS); or the device is a Linux desktop, or Microsoft Edge on Windows, on the
@@ -90,6 +90,8 @@ export const LEFT_OUT_RULE = {
   since: '2026-06-01',
   ownBrowsers: ['Claude'],
   ownFlag: 'internal',
+  // Devices Alex named as his own test visits (distinct_id). 2026-12-01: his iPhone Chrome on npbasics.com/app, 1:31-2:40 PM PT.
+  ownIds: ['01a22f73-d4c8-7178-8515-c0d13fa375a0'],
   crawlerWords: ['bot/', 'bot;', 'crawl', 'spider', 'slurp', 'headless', 'lighthouse', 'phantomjs', 'puppeteer', 'playwright', 'selenium', 'facebookexternalhit', 'python-requests', 'curl/', 'wget'],
   // [os, browser]; browser null = any browser
   quietDesktops: [['Linux', null], ['Windows', 'Microsoft Edge']],
@@ -97,7 +99,7 @@ export const LEFT_OUT_RULE = {
 };
 const sq = (list) => list.map((x) => `'${x}'`).join(', ');
 const R = LEFT_OUT_RULE;
-const OWN = `(properties.$browser IN (${sq(R.ownBrowsers)}) OR coalesce(toString(properties.${R.ownFlag}), '') IN ('true', '1'))`;
+const OWN = `(properties.$browser IN (${sq(R.ownBrowsers)}) OR distinct_id IN (${sq(R.ownIds)}) OR coalesce(toString(properties.${R.ownFlag}), '') IN ('true', '1'))`;
 /** Event-level: not flagged internal (for the websites, whose page views have no device to judge) */
 const NOT_INTERNAL = `coalesce(toString(properties.${R.ownFlag}), '') NOT IN ('true', '1')`;
 const UA = `lower(concat(coalesce(properties.$browser, ''), ' ', coalesce(properties.$raw_user_agent, '')))`;
@@ -114,7 +116,8 @@ export const NOT_LEFT_OUT = `distinct_id NOT IN (${LEFT_OUT_IDS})`;
 const APP = `${APP_BASE} AND ${NOT_LEFT_OUT}`;
 
 /** The rule above for one device's events ({ event, $browser, $lib, $os, $raw_user_agent }): 'own', 'bot' or ''. */
-export function leftOutReason(events) {
+export function leftOutReason(events, id = '') {
+  if (R.ownIds.includes(id)) return 'own';
   const web = events.filter((e) => e.$lib === 'web');
   const ua = (e) => `${e.$browser ?? ''} ${e.$raw_user_agent ?? ''}`.toLowerCase();
   if (events.some((e) => R.ownBrowsers.includes(e.$browser) || [true, 'true', 1, '1'].includes(e[R.ownFlag]))) return 'own';
