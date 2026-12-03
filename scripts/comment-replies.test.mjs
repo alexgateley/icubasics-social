@@ -50,9 +50,10 @@ test('APP / LINK / FREE send the site home (the store buttons) with a natural li
   assert.equal(matchKeyword('link please'), 'APP');
   assert.equal(matchKeyword('free'), 'APP');
   assert.equal(matchKeyword('sepsis link'), 'SEPSIS');
-  assert.equal(messageFor('APP', 'rn'), "Here's your app link for RN Basics 👇\nhttps://rnbasics.com/");
-  assert.equal(messageFor('APP', 'icu'), "Here's your app link for ICU Basics 👇\nhttps://icubasics.com/");
-  assert.match(messageFor('APP', 'medic'), /^Here's your app link for Medic Basics 👇\nhttps:\/\/medicbasics\.com\/$/);
+  // Alex 2026-12-02: APP sends the app's own store links, not the site home
+  assert.equal(messageFor('APP', 'rn'), "Here's RN Basics 👇\nApp Store: https://apps.apple.com/app/id6817038868\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.rnbasics\nWebsite: https://rnbasics.com");
+  assert.equal(messageFor('APP', 'icu'), "Here's ICU Basics 👇\nApp Store: https://apps.apple.com/app/id6809866200\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.icubasics\nWebsite: https://icubasics.com");
+  assert.match(messageFor('APP', 'medic'), /App Store: https:\/\/apps\.apple\.com\/app\/id6817189556\nGoogle Play: .*com\.alex\.medicbasics/);
   assert.doesNotMatch(messageFor('APP', 'rn'), /\bfree\b/i);
   assert.match(messageFor('SEPSIS', 'rn'), /^Here's your sepsis/);
 });
@@ -60,12 +61,12 @@ test('APP / LINK / FREE send the site home (the store buttons) with a natural li
 test('rt: respiratorybasics.com has no pages yet, so DMs name ICU Basics as the sister site (APP too)', () => {
   assert.equal(config.sites.rt, 'https://respiratorybasics.com');
   assert.equal(config.brandNames.rt, 'RT Basics');
-  // APP on rt: the RT Basics app itself (Alex 2026-11-20), not the sister site
+  // APP on rt: the RT Basics app itself (Alex 2026-11-20), not the sister site; on both stores since 2026-12-02
   const app = messageFor('APP', 'rt');
-  assert.match(app, /https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.alex\.respiratorybasics/);
-  assert.match(app, /https:\/\/respiratorybasics\.com/);
-  assert.match(app, /coming soon to the App Store/);
-  assert.match(app, /inside the ICU Basics app: https:\/\/apps\.apple\.com\/app\/id6809866200$/);
+  assert.match(app, /App Store: https:\/\/apps\.apple\.com\/app\/id6835315510\n/);
+  assert.match(app, /Google Play: https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.alex\.respiratorybasics\n/);
+  assert.match(app, /Website: https:\/\/respiratorybasics\.com$/);
+  assert.doesNotMatch(app, /coming soon|6809866200/);
   assert.equal(messageFor('LINK', 'rt'), null, 'aliases map to APP before messageFor; LINK itself is no keyword');
   assert.equal(messageFor(matchKeyword('link please'), 'rt'), app);
   assert.match(messageFor('POTASSIUM', 'rt'), /on ICU Basics' site.*\nhttps:\/\/icubasics\.com\/sheets\/electrolytes\.html/s);
@@ -131,7 +132,7 @@ test('ekg, np, pharm, lab: pages are full URLs on a sister site, and the DM name
   assert.match(messageFor('LABS', 'lab'), /on RN Basics' site.*\nhttps:\/\/rnbasics\.com\/sheets\/lab-values\.html/s);
   assert.match(messageFor('DKA', 'np'), /on ICU Basics' site.*\nhttps:\/\/icubasics\.com\/sheets\/dka-hhs\.html/s);
   assert.equal(messageFor('SEPSIS', 'ekg'), null);
-  assert.equal(messageFor('APP', 'lab'), "Here's your app link for MedLab Basics 👇\nhttps://medlabbasics.com/", 'MedLab is on Google Play: APP links its site home');
+  assert.equal(messageFor('APP', 'lab'), "Here's MedLab Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.medlabbasics\nWebsite: https://medlabbasics.com", 'MedLab is on Google Play only: APP gives that store link and its site');
   assert.equal(matchKeyword('12 lead qtc'), 'QTC');
   assert.equal(matchKeyword('high alert'), 'ALERT');
   for (const b of ['ekg', 'np', 'pharm', 'lab']) {

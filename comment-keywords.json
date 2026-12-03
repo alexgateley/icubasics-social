@@ -628,10 +628,34 @@
   "_rtNote": "rt points to icubasics.com until respiratorybasics.com and the RT app are live (Alex 2026-11-15)",
   "_sisterSitesNote": "ekg, np, pharm and lab point to free pages on icubasics.com and rnbasics.com while ekgtechbasics.com, npbasics.com, pharmtechbasics.com and medlabbasics.com are coming-soon pages (2026-11-18); move them to their own sites' paths once those have pages. QTC, PACING, COAG, TRANSFUSION and ALERT were added for them and have no icu/rn/medic page.",
   "_erRtNote": "er and rt point to free pages on icubasics.com/rnbasics.com/medicbasics.com (2026-11-18) until erbasics.com and respiratorybasics.com have pages.",
-  "_aboutMessages": "messages.<brand>.<KEYWORD>: the whole DM for that brand and keyword, used instead of the page line. rt APP (Alex 2026-11-20): someone asking for the app wants the RT Basics app: Google Play, the website, coming soon to the App Store, available now inside ICU Basics on iPhone. Keep in step with RT_APP_REPLY in basics-social-app helper/collect.mjs.",
+  "_aboutMessages": "messages.<brand>.<KEYWORD>: the whole DM for that brand and keyword, used instead of the page line. APP (Alex 2026-12-02: \"send directly to the app store links\"): every brand gets its own app's store links plus the website, not the site home; App Store only where the app is live there (icu, rn, medic, rt, ekg on 2026-12-02; er, np, pharm, lab are Google Play only: add their App Store line when they go live). Keep in step with appReply in basics-social-app helper/collect.mjs.",
   "messages": {
     "rt": {
-      "APP": "Here's RT Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.respiratorybasics\nWebsite: https://respiratorybasics.com\n\nIt's coming soon to the App Store. On iPhone, the same NBRC practice is available now inside the ICU Basics app: https://apps.apple.com/app/id6809866200"
+      "APP": "Here's RT Basics 👇\nApp Store: https://apps.apple.com/app/id6835315510\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.respiratorybasics\nWebsite: https://respiratorybasics.com"
+    },
+    "icu": {
+      "APP": "Here's ICU Basics 👇\nApp Store: https://apps.apple.com/app/id6809866200\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.icubasics\nWebsite: https://icubasics.com"
+    },
+    "rn": {
+      "APP": "Here's RN Basics 👇\nApp Store: https://apps.apple.com/app/id6817038868\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.rnbasics\nWebsite: https://rnbasics.com"
+    },
+    "medic": {
+      "APP": "Here's Medic Basics 👇\nApp Store: https://apps.apple.com/app/id6817189556\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.medicbasics\nWebsite: https://medicbasics.com"
+    },
+    "ekg": {
+      "APP": "Here's EKG Tech Basics 👇\nApp Store: https://apps.apple.com/app/id6835309251\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.ekgtechbasics\nWebsite: https://ekgtechbasics.com"
+    },
+    "er": {
+      "APP": "Here's ER Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.erbasics\nWebsite: https://erbasics.com"
+    },
+    "np": {
+      "APP": "Here's NP Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.npbasics\nWebsite: https://npbasics.com"
+    },
+    "pharm": {
+      "APP": "Here's Pharm Tech Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.pharmtechbasics\nWebsite: https://pharmtechbasics.com"
+    },
+    "lab": {
+      "APP": "Here's MedLab Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.medlabbasics\nWebsite: https://medlabbasics.com"
     }
   }
 }
