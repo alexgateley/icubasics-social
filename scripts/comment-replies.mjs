@@ -28,8 +28,10 @@
 // account sends only when its entry below has dms: true (ekg, np, pharm, lab since 2026-11-18); rt and er still only
 // read (--check) until they are turned on the same way.
 //
-// Calls: one media list per account per run, and a comment read only for Reels from the last 7 days whose
-// comment count changed since the last run. Every write is a reply to a keyword comment; at most MAX_SENDS a run.
+// Calls: the media list for the last MEDIA_DAYS (60) days per account per run (25 posts a page, so up to 8 pages for an
+// account that posts three times a day: a keyword comment on a three-week-old Reel still gets its DM, 2026-12-05), and
+// a comment read only for posts whose comment count changed since the last run. The 7-day window is Instagram's and
+// applies to the comment, not the post. Every write is a reply to a keyword comment; at most MAX_SENDS a run.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -45,7 +47,9 @@ const CONFIG = JSON.parse(fs.readFileSync(process.env.KEYWORDS_FILE || path.join
 const STATE_FILE = process.env.COMMENTS_STATE || path.join(os.homedir(), 'basics-growth-work/analytics/comment-replies.json');
 const DRY = process.env.DRY_RUN === '1' || process.env.DRY_RUN === 'true';
 const CHECK = process.argv.includes('--check');
-const WINDOW_DAYS = 7;
+const WINDOW_DAYS = 7; // Instagram: a private reply within 7 days of the comment
+const MEDIA_DAYS = Number(process.env.MEDIA_DAYS || 60); // how far back the post list goes (comments land on old Reels too)
+const MEDIA_PAGES = 8; // 25 posts a page
 const MAX_SENDS = Number(process.env.MAX_SENDS || 40);
 const MAX_WORDS = 5; // "SEPSIS please 🙏" counts; a sentence that only mentions sepsis does not
 const PUBLIC_REPLY = process.env.PUBLIC_REPLY !== '0';
@@ -181,10 +185,22 @@ function saveState(state) {
 }
 
 // ---------- one account ----------
+/** The account's posts from the last MEDIA_DAYS days, newest first. Until 2026-12-05 this was one page of 25 cut to
+ * WINDOW_DAYS, so a keyword comment left on an older Reel (the "Dka" comment on @rnbasicsnclex's 14-day-old DKA Reel,
+ * which was not even on the first page: RN posts three times a day) never got its DM. Instagram's 7-day limit is on
+ * the comment's age, checked per comment in runAccount. */
 async function recentReels(token, acct) {
-  const json = await ig(token, `${acct.userId}/media`, { fields: 'id,timestamp,comments_count,media_product_type,caption', limit: '25' });
-  const cutoff = Date.now() - WINDOW_DAYS * 86400000;
-  return (json.data ?? []).filter((m) => Date.parse(m.timestamp) >= cutoff);
+  const cutoff = Date.now() - MEDIA_DAYS * 86400000;
+  const out = [];
+  let next = null;
+  for (let page = 0; page < MEDIA_PAGES; page++) {
+    const json = next ? await ig(token, next) : await ig(token, `${acct.userId}/media`, { fields: 'id,timestamp,comments_count,media_product_type,caption', limit: '25' });
+    const data = json.data ?? [];
+    out.push(...data);
+    next = json.paging?.next;
+    if (!next || !data.length || Date.parse(data.at(-1).timestamp) < cutoff) break;
+  }
+  return out.filter((m) => Date.parse(m.timestamp) >= cutoff);
 }
 
 async function comments(token, mediaId) {
@@ -211,7 +227,7 @@ async function runAccount(acct, state, budget) {
   if (CHECK) {
     const withComments = reels.find((m) => m.comments_count > 0);
     if (withComments) await comments(token, withComments.id);
-    log(`@${acct.handle}: OK, ${reels.length} posts in the last ${WINDOW_DAYS} days${withComments ? ', comments readable' : ', none with comments to test'}. Sending is tested only by a real keyword comment.`);
+    log(`@${acct.handle}: OK, ${reels.length} posts in the last ${MEDIA_DAYS} days${withComments ? ', comments readable' : ', none with comments to test'}. Sending is tested only by a real keyword comment.`);
     return 0;
   }
   if (isSystemUser(token) && !acct.dms) {

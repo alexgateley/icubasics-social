@@ -17,6 +17,7 @@ const media = {
     { id: 'reel-new', timestamp: ago(1), comments_count: 5, media_product_type: 'REELS' },
     { id: 'reel-quiet', timestamp: ago(2), comments_count: 0, media_product_type: 'REELS' },
     { id: 'reel-old', timestamp: ago(9), comments_count: 3, media_product_type: 'REELS' },
+    { id: 'reel-ancient', timestamp: ago(70), comments_count: 1, media_product_type: 'REELS' }, // past MEDIA_DAYS: never read
   ],
   [ER]: [{ id: 'er-reel', timestamp: ago(1), comments_count: 1, media_product_type: 'REELS' }],
   [EKG]: [{ id: 'ekg-reel', timestamp: ago(1), comments_count: 4, media_product_type: 'REELS' }],
@@ -36,7 +37,11 @@ const comments = {
     { id: 'k3', text: 'sepsis', timestamp: ago(0.3), from: { id: 'u13', username: 'tech3' } },
     { id: 'k4', text: 'EKG', timestamp: ago(0.2), from: { id: EKG, username: 'ekgtechbasics' } },
   ],
-  'reel-old': [{ id: 'c9', text: 'ABG', timestamp: ago(8), from: { id: 'u9', username: 'old' } }],
+  'reel-ancient': [{ id: 'c11', text: 'ABG', timestamp: ago(0.5), from: { id: 'u11', username: 'archivist' } }],
+  'reel-old': [
+    { id: 'c9', text: 'ABG', timestamp: ago(8), from: { id: 'u9', username: 'old' } }, // older than 7 days: Instagram would refuse
+    { id: 'c10', text: 'Abg', timestamp: ago(2), from: { id: 'u10', username: 'late' } }, // fresh comment on an old Reel: gets its DM
+  ],
 };
 
 globalThis.fetch = async (input, init = {}) => {

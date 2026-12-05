@@ -76,14 +76,17 @@ test('rt: respiratorybasics.com has no pages yet, so DMs name ICU Basics as the 
   }
 });
 
-test('sends one DM per keyword comment, skips its own, sentences, old Reels; second run sends nothing', () => {
+test('sends one DM per keyword comment, skips its own, sentences, old comments; second run sends nothing', () => {
   const first = run();
   assert.equal(first.status, 0, first.out);
   const dms = first.calls.filter((c) => c.startsWith('POST') && c.includes('/messages'));
-  assert.equal(dms.length, 2, first.calls.join('\n')); // c1, c2 (sepsis); c3 sentence, c4 own, c5 LABS has no ICU page
-  assert.ok(dms.every((c) => c.includes('icubasics.com/sheets/sepsis-bundle.html')));
-  assert.equal(first.calls.filter((c) => c.includes('/replies')).length, 2);
-  assert.ok(!first.calls.some((c) => c.includes('reel-old') || c.includes('reel-quiet')), 'no comment reads for old or comment-less Reels');
+  assert.equal(dms.length, 3, first.calls.join('\n')); // c1, c2 (sepsis), c10 (ABG on the old Reel); c3 sentence, c4 own, c5 LABS has no ICU page, c9 older than 7 days
+  assert.equal(dms.filter((c) => c.includes('icubasics.com/sheets/sepsis-bundle.html')).length, 2);
+  assert.equal(dms.filter((c) => c.includes('icubasics.com/sheets/abg-steps.html')).length, 1, 'a fresh keyword comment on a Reel older than 7 days still gets its DM');
+  assert.equal(first.calls.filter((c) => c.includes('/replies')).length, 3);
+  assert.ok(first.calls.some((c) => c.includes('reel-old/comments')), 'comments of old Reels are read when their count changed');
+  assert.ok(!first.calls.some((c) => c.includes('reel-quiet') || c.includes('reel-ancient')), 'no comment reads for comment-less Reels or posts past MEDIA_DAYS');
+  assert.equal(first.state.replied.c9, undefined, 'a comment older than 7 days is left alone');
   assert.equal(first.state.replied.c5.status, 'no page for this brand');
   const second = run({ DIR: first.dir });
   assert.equal(second.calls.filter((c) => c.startsWith('POST')).length, 0);
@@ -100,7 +103,7 @@ test('DRY_RUN sends nothing and saves nothing', () => {
 test('--check only reads', () => {
   const r = run({}, ['--check']);
   assert.equal(r.calls.filter((c) => c.startsWith('POST')).length, 0);
-  assert.match(r.out, /OK, 3 posts|OK, 2 posts/);
+  assert.match(r.out, /OK, 3 posts in the last 60 days/);
 });
 
 test('a permission error stops the account, retries later, and gives up after three tries', () => {
@@ -163,7 +166,7 @@ test('a system-user account with dms: true (ekg) sends the private and public re
   assert.match(dry.out, /DRY RUN would DM EKG for comment k1/);
   const check = run({ ACCOUNTS: 'ekg' }, ['--check']);
   assert.equal(check.calls.filter((c) => c.startsWith('POST')).length, 0);
-  assert.match(check.out, /@ekgtechbasics: OK, 1 posts/);
+  assert.match(check.out, /@ekgtechbasics: OK, 1 posts in the last 60 days/);
 });
 
 test('a system-user account refused with "invalid for a private reply" counts no try and keeps the comment waiting', () => {
