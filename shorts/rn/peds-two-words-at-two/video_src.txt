@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/peds-two-words-at-two.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/peds-two-words-at-two.jpg",
+ "name": "peds-two-words-at-two.mp4"
+}

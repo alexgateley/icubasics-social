@@ -1,0 +1,4 @@
+{
+ "video": "/Users/alex/Desktop/Social Media Uploads/Diabetes Drugs - DKA With a Normal Glucose/short - RN Basics.mp4",
+ "name": "diabetes-drugs-dka-with-a-normal-glucose.mp4"
+}

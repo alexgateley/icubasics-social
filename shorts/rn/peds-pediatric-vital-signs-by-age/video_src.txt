@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/peds-pediatric-vital-signs-by-age.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/peds-pediatric-vital-signs-by-age.jpg",
+ "name": "peds-pediatric-vital-signs-by-age.mp4"
+}

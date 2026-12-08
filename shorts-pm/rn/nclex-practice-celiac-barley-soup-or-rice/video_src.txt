@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-celiac-barley-soup-or-rice.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-celiac-barley-soup-or-rice.jpg",
+ "name": "nclex-practice-celiac-barley-soup-or-rice.mp4"
+}

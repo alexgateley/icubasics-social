@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-salt-substitute-on-a-low-potassium-diet.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-salt-substitute-on-a-low-potassium-diet.jpg",
+ "name": "nclex-practice-salt-substitute-on-a-low-potassium-diet.mp4"
+}

@@ -97,6 +97,15 @@ async function main() {
         if (!fs.existsSync(fdir)) { add(`the scheduled folder ${dir}/${brand}/${folder} is missing`); continue; }
         if (!fs.existsSync(path.join(fdir, 'caption.txt'))) add('caption.txt is missing');
         const urlFile = path.join(fdir, 'video_url.txt');
+        // Rolling window (2026-12-08): a later post holds video_src.txt until host-window.mjs uploads it; check the source file instead
+        const srcFile = path.join(fdir, 'video_src.txt');
+        if (!fs.existsSync(urlFile) && fs.existsSync(srcFile)) {
+          const src = JSON.parse(fs.readFileSync(srcFile, 'utf8'));
+          if (!fs.existsSync(src.video)) { add(`video_src.txt points at a missing file: ${src.video}`); continue; }
+          if (!checked.has(src.video)) checked.set(src.video, null);
+          pending.push({ where, local: src.video, url: null });
+          continue;
+        }
         const url = fs.existsSync(urlFile) ? fs.readFileSync(urlFile, 'utf8').trim() : `${PAGES_BASE}${dir}/${brand}/${folder}/reel.mp4`;
         let local = fs.existsSync(urlFile) ? null : path.join(fdir, 'reel.mp4');
         if (!local && url.startsWith(VIDEOS_BASE)) {

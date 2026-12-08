@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/er/vs-hypoglycemia-or-hyperglycemia.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/er/vs-hypoglycemia-or-hyperglycemia.jpg",
+ "name": "vs-hypoglycemia-or-hyperglycemia.mp4"
+}

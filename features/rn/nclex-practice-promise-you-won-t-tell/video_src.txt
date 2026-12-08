@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-promise-you-won-t-tell.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-promise-you-won-t-tell.jpg",
+ "name": "nclex-practice-promise-you-won-t-tell.mp4"
+}

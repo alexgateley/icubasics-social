@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-am-i-going-to-die.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-am-i-going-to-die.jpg",
+ "name": "nclex-practice-am-i-going-to-die.mp4"
+}

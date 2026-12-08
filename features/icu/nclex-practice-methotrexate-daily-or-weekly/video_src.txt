@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/icu/nclex-practice-methotrexate-daily-or-weekly.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/icu/nclex-practice-methotrexate-daily-or-weekly.jpg",
+ "name": "nclex-practice-methotrexate-daily-or-weekly.mp4"
+}

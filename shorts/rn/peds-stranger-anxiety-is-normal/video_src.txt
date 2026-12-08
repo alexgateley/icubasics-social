@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/peds-stranger-anxiety-is-normal.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/peds-stranger-anxiety-is-normal.jpg",
+ "name": "peds-stranger-anxiety-is-normal.mp4"
+}

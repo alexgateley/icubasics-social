@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/er/vs-labetalol-or-nicardipine.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/er/vs-labetalol-or-nicardipine.jpg",
+ "name": "vs-labetalol-or-nicardipine.mp4"
+}

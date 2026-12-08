@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/icu/nclex-practice-insulin-10-u-safe-to-give.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/icu/nclex-practice-insulin-10-u-safe-to-give.jpg",
+ "name": "nclex-practice-insulin-10-u-safe-to-give.mp4"
+}

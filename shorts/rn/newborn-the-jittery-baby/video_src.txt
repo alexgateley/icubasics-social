@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/newborn-the-jittery-baby.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/newborn-the-jittery-baby.jpg",
+ "name": "newborn-the-jittery-baby.mp4"
+}

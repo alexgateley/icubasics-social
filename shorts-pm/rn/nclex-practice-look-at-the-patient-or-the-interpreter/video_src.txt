@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-look-at-the-patient-or-the-interpreter.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/nclex-practice-look-at-the-patient-or-the-interpreter.jpg",
+ "name": "nclex-practice-look-at-the-patient-or-the-interpreter.mp4"
+}

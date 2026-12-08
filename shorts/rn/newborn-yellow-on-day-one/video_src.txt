@@ -1,0 +1,5 @@
+{
+ "video": "/Users/alex/basics-growth-work/video-vault/rn/newborn-yellow-on-day-one.mp4",
+ "cover": "/Users/alex/basics-growth-work/video-vault/rn/newborn-yellow-on-day-one.jpg",
+ "name": "newborn-yellow-on-day-one.mp4"
+}

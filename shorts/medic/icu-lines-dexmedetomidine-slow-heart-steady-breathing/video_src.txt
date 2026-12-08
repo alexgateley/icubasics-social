@@ -1,0 +1,4 @@
+{
+ "video": "/Users/alex/Desktop/Social Media Uploads/ICU Lines - Dexmedetomidine - Slow Heart, Steady Breathing/short - Medic Basics.mp4",
+ "name": "icu-lines-dexmedetomidine-slow-heart-steady-breathing.mp4"
+}

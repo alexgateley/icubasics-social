@@ -63,26 +63,37 @@ for (const brand of Object.keys(BRANDS)) {
   if (!cap) { console.log(`${brand}: no INSTAGRAM REELS caption found; skipped`); continue; }
   const dest = path.join(ROOT, brand, slug);
   fs.mkdirSync(dest, { recursive: true });
+  // Rolling window (2026-12-08): a post dated more than WINDOW days ahead is not uploaded yet. Its folder gets video_src.txt
+  // (the Desktop source) and scripts/host-window.mjs copies it onto the host when the date comes within the window.
+  const WINDOW = Number(process.env.WINDOW || 14);
+  const chicagoToday = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+  const lastDay = new Date(chicagoToday + 'T12:00:00Z'); lastDay.setUTCDate(lastDay.getUTCDate() + WINDOW);
+  const later = date > lastDay.toISOString().slice(0, 10);
   // Host the video in basics-social-videos; a different video already under this slug gets the slot in its name
   const VIDEOS = path.join(path.dirname(path.dirname(path.dirname(new URL(import.meta.url).pathname))), 'basics-social-videos');
   const sha = (f) => crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex');
   let name = `${slug}.mp4`;
   if (fs.existsSync(path.join(VIDEOS, brand, name)) && sha(path.join(VIDEOS, brand, name)) !== sha(video)) name = `${slug}-${ROOT}.mp4`;
-  fs.mkdirSync(path.join(VIDEOS, brand), { recursive: true });
-  fs.copyFileSync(video, path.join(VIDEOS, brand, name));
-  fs.writeFileSync(path.join(dest, 'video_url.txt'), `https://alexgateley.github.io/basics-social-videos/${brand}/${encodeURIComponent(name)}\n`);
+  if (later) {
+    fs.writeFileSync(path.join(dest, 'video_src.txt'), JSON.stringify({ video, name: `${slug}.mp4` }, null, 1) + '\n');
+    fs.rmSync(path.join(dest, 'video_url.txt'), { force: true });
+  } else {
+    fs.mkdirSync(path.join(VIDEOS, brand), { recursive: true });
+    fs.copyFileSync(video, path.join(VIDEOS, brand, name));
+    fs.writeFileSync(path.join(dest, 'video_url.txt'), `https://alexgateley.github.io/basics-social-videos/${brand}/${encodeURIComponent(name)}\n`);
+  }
   fs.rmSync(path.join(dest, 'reel.mp4'), { force: true });
   fs.writeFileSync(path.join(dest, 'caption.txt'), cap + '\n');
   const cover = path.join(src, 'short - cover.png');
   if (fs.existsSync(cover)) {
     execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '85', cover, '--out', path.join(dest, 'cover.jpg')], { stdio: 'ignore' });
     // This repo's Pages site no longer deploys (Nov 28), so the cover is also hosted beside the video; publish.mjs uses that copy
-    fs.copyFileSync(path.join(dest, 'cover.jpg'), path.join(VIDEOS, brand, name.replace(/\.mp4$/, '.jpg')));
+    if (!later) fs.copyFileSync(path.join(dest, 'cover.jpg'), path.join(VIDEOS, brand, name.replace(/\.mp4$/, '.jpg')));
   }
   const schedulePath = path.join(ROOT, brand, 'schedule.json');
   const schedule = fs.existsSync(schedulePath) ? JSON.parse(fs.readFileSync(schedulePath, 'utf8')) : {};
   schedule[date] = slug;
   const sorted = Object.fromEntries(Object.entries(schedule).sort(([a], [b]) => a.localeCompare(b)));
   fs.writeFileSync(schedulePath, JSON.stringify(sorted, null, 2) + '\n');
-  console.log(`${brand}: ${date} → ${dest}`);
+  console.log(`${brand}: ${date} → ${dest}${later ? ' (uploaded later by host-window.mjs)' : ''}`);
 }
