@@ -235,6 +235,7 @@ async function runAccount(acct, state, budget) {
     return 0;
   }
   let sent = 0;
+  let refused = 0; // "invalid for a private reply" refusals this run (Instagram-login tokens; see below)
   for (const m of reels) {
     const key = `${acct.account}:${m.id}`;
     if (!m.comments_count || state.counts[key] === m.comments_count) continue;
@@ -272,6 +273,15 @@ async function runAccount(acct, state, budget) {
         // After three failures stop retrying that comment
         if (tries >= 3) { state.replied[c.id] = { at: new Date().toISOString(), account: acct.account, keyword, status: `failed: ${scrub(e.message)}` }; delete state.tries[c.id]; }
         pending = true;
+        // @icubasics (Instagram-login token), 2026-12-03 to 07: every comment refused with "invalid for a private reply",
+        // hundreds of calls in all, while rn and medic sent fine: the account's setup, not the comments. One odd comment
+        // can be refused on its own, so this waits only when two are refused in a run and none went out: once a day is
+        // enough. Tries are still counted, so a comment is given up after three days.
+        if (/invalid for a private reply/i.test(e.message) && ++refused >= 2 && sent === 0) {
+          log(`@${acct.handle}: Instagram refused private replies for ${refused} comments in a row; check "Allow access to messages" (Connected tools) and the token's messages permission. Trying again in 24 hours`);
+          backOff(state, acct, 24, 'private replies refused');
+          return sent;
+        }
         // A permission error will fail for every comment: stop this account until the setup is fixed
         if ([3, 10, 200, 230, 551].includes(e.code)) { log(`@${acct.handle}: looks like a permission or messaging-access problem; see the setup steps at the top of this script`); return sent; }
         continue;
