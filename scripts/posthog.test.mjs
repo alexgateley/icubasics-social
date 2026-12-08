@@ -99,6 +99,9 @@ const phone = (event, extra = {}) => ({ event, $lib: 'posthog-react-native', $os
 
 test('left-out rule: our own Claude previews and obvious bots are left out', () => {
   assert.equal(leftOutReason([web('app_opened', { $browser: 'Claude' }), web('question_answered', { $browser: 'Claude' })]), 'own');
+  assert.equal(leftOutReason([{ event: 'app_opened', $lib: 'posthog-react-native', $is_emulator: true }]), 'own', 'emulator');
+  assert.equal(leftOutReason([{ event: 'app_opened', $lib: 'posthog-react-native', $is_emulator: false }]), '', 'real phone');
+  assert.equal(leftOutReason([{ event: 'app_opened', $lib: 'posthog-react-native' }], '01a154ce-ee79-7251-b27a-0bbadf970d9e'), 'own', 'test iPhone');
   assert.equal(leftOutReason([web('app_opened', { $browser: '' })]), 'bot', 'web with no browser');
   assert.equal(leftOutReason([web('app_opened', { $browser: undefined })]), 'bot', 'web with no browser property');
   assert.equal(leftOutReason([web('app_opened', { $raw_user_agent: 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)' })]), 'bot');

@@ -91,7 +91,8 @@ export const LEFT_OUT_RULE = {
   ownBrowsers: ['Claude'],
   ownFlag: 'internal',
   // Devices Alex named as his own test visits (distinct_id). 2026-12-01: his iPhone Chrome on npbasics.com/app, 1:31-2:40 PM PT.
-  ownIds: ['01a22f73-d4c8-7178-8515-c0d13fa375a0'],
+  // 2026-12-07: his test iPhone 16 Pro (TestFlight builds, redeem-code and sandbox purchase tests).
+  ownIds: ['01a22f73-d4c8-7178-8515-c0d13fa375a0', '01a154ce-ee79-7251-b27a-0bbadf970d9e'],
   crawlerWords: ['bot/', 'bot;', 'crawl', 'spider', 'slurp', 'headless', 'lighthouse', 'phantomjs', 'puppeteer', 'playwright', 'selenium', 'facebookexternalhit', 'python-requests', 'curl/', 'wget'],
   // [os, browser]; browser null = any browser
   quietDesktops: [['Linux', null], ['Windows', 'Microsoft Edge']],
@@ -99,7 +100,8 @@ export const LEFT_OUT_RULE = {
 };
 const sq = (list) => list.map((x) => `'${x}'`).join(', ');
 const R = LEFT_OUT_RULE;
-const OWN = `(properties.$browser IN (${sq(R.ownBrowsers)}) OR distinct_id IN (${sq(R.ownIds)}) OR coalesce(toString(properties.${R.ownFlag}), '') IN ('true', '1'))`;
+// Emulators and simulators (posthog-react-native sets $is_emulator) are test runs, never students (2026-12-07)
+const OWN = `(properties.$browser IN (${sq(R.ownBrowsers)}) OR distinct_id IN (${sq(R.ownIds)}) OR coalesce(toString(properties.${R.ownFlag}), '') IN ('true', '1') OR coalesce(toString(properties.$is_emulator), '') IN ('true', '1'))`;
 /** Event-level: not flagged internal (for the websites, whose page views have no device to judge) */
 const NOT_INTERNAL = `coalesce(toString(properties.${R.ownFlag}), '') NOT IN ('true', '1')`;
 const UA = `lower(concat(coalesce(properties.$browser, ''), ' ', coalesce(properties.$raw_user_agent, '')))`;
@@ -120,7 +122,7 @@ export function leftOutReason(events, id = '') {
   if (R.ownIds.includes(id)) return 'own';
   const web = events.filter((e) => e.$lib === 'web');
   const ua = (e) => `${e.$browser ?? ''} ${e.$raw_user_agent ?? ''}`.toLowerCase();
-  if (events.some((e) => R.ownBrowsers.includes(e.$browser) || [true, 'true', 1, '1'].includes(e[R.ownFlag]))) return 'own';
+  if (events.some((e) => R.ownBrowsers.includes(e.$browser) || [true, 'true', 1, '1'].includes(e[R.ownFlag]) || [true, 'true', 1, '1'].includes(e.$is_emulator))) return 'own';
   if (web.some((e) => !e.$browser || R.crawlerWords.some((w) => ua(e).includes(w)))) return 'bot';
   const quiet = web.some((e) => R.quietDesktops.some(([os, b]) => e.$os === os && (!b || e.$browser === b)));
   if (quiet && events.every((e) => R.passiveEvents.includes(e.event))) return 'bot';
