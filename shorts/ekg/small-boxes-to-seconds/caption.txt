@@ -1,0 +1,7 @@
+🫀 CET practice: how many seconds is one small box?
+Small box 0.04 s. Big box 0.20 s.
+PR 0.12 to 0.20 s (3 to 5 small boxes). QRS under 0.12 s (under 3 small boxes).
+QT changes with heart rate, so it's corrected (QTc). At a normal rate, QT is less than half the R to R.
+💬 Comment APP for the app link 👇
+By Alex G, BSN, RN, CEN, CCRN, CMC, NREMT-P. Education only; follow your institution's protocols.
+#ekgtech #ekgtechnician #cet #ecg #cardiactech

@@ -4,5 +4,17 @@
   "2026-12-02": "stemi-reciprocal-changes",
   "2026-12-03": "heart-rate-six-seconds",
   "2026-12-04": "vs-seizure-or-syncope",
-  "2026-12-05": "vs-adenosine-or-diltiazem"
+  "2026-12-05": "vs-adenosine-or-diltiazem",
+  "2026-12-10": "afib-vs-flutter",
+  "2026-12-11": "heart-blocks",
+  "2026-12-12": "artifact-or-vf",
+  "2026-12-13": "paper-speed",
+  "2026-12-14": "pacing-capture",
+  "2026-12-15": "limb-lead-reversal",
+  "2026-12-16": "holter-diary",
+  "2026-12-17": "pacing-fails",
+  "2026-12-18": "sixty-cycle",
+  "2026-12-19": "v1-v6-placement",
+  "2026-12-20": "stress-test-stop",
+  "2026-12-21": "small-boxes-to-seconds"
 }
