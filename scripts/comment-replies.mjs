@@ -314,6 +314,10 @@ async function main() {
   }
   if (!CHECK && !DRY) saveState(state);
   if (failed) process.exitCode = 1;
+  // YouTube "APP" comments (@TheRNBasics): its own every-few-hours gap and state; never stops this job
+  if (!CHECK && !DRY && !process.env.ACCOUNTS) {
+    try { await (await import('./youtube-comment-replies.mjs')).run(); } catch (e) { log(`YouTube APP comments: ${e.message}`); }
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main();
