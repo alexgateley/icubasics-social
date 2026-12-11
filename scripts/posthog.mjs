@@ -37,6 +37,8 @@
 // Store (ANALYTICS_DIR, default ~/basics-growth-work/analytics/):
 //   posthog.jsonl        one line per day per app (kind "app": brand, platform; dau, wau, firstSeen = new users,
 //                        installs, answers, quizzesDone, mocksDone, onboarded, started, reachedFive, activated, moreStarted, first10, ...;
+//                        Pro (since 2026-12-11): checkouts = purchase_started, purchases = purchase_completed,
+//                        trials = trial_started, backedOut = purchase_cancelled (closed the store sheet);
 //                        leftOut / leftOutOwn = devices left out over the 7 days ending that day, see LEFT_OUT_RULE)
 //                        and per site (kind "site"); a refetched day replaces its lines. Every app number leaves out
 //                        our own visits and obvious bots (LEFT_OUT_RULE, since 2026-11-24)
@@ -72,7 +74,7 @@ const secondsNow = () => { const [h, m, sec] = new Intl.DateTimeFormat('en-GB', 
 const DAY = `toDate(toTimeZone(timestamp, '${TZ}'))`;
 // Google Play's pre-launch test devices install every upload (about 5 per app); they are not people
 const NOT_ROBOT = `coalesce(properties.$device_name, '') NOT IN ('OnePlus8Pro', 'sdk_gphone_arm64')`;
-const APP_BASE = `properties.brand IN ('icu', 'rn', 'medic', 'er', 'rt', 'ekg', 'np', 'pharm', 'lab') AND properties.platform IN ('ios', 'android', 'web') AND event NOT LIKE '$%' AND ${NOT_ROBOT}`;
+const APP_BASE = `properties.brand IN ('icu', 'rn', 'medic', 'er', 'rt', 'ekg', 'np', 'pharm', 'lab', 'crna', 'pa', 'grad') AND properties.platform IN ('ios', 'android', 'web') AND event NOT LIKE '$%' AND ${NOT_ROBOT}`;
 
 // Left out of every app number (2026-11-24): our own visits and obvious bots. One rule, per device (distinct_id), over
 // its whole history since 2026-06-01. A device is left out when:
@@ -189,6 +191,10 @@ export const queries = (days) => {
         countIf(event = 'rate_link_opened') AS rate_links,
         countIf(event LIKE '%review_prompt%') AS review_prompts,
         countIf(event LIKE '%paywall%') AS paywall,
+        countIf(event = 'purchase_started') AS checkouts,
+        countIf(event = 'purchase_completed') AS purchases,
+        countIf(event = 'trial_started') AS trials,
+        countIf(event = 'purchase_cancelled') AS backed_out,
         countIf(event = 'arcade_game_started') AS arcade_plays,
         countIf(event = 'arcade_game_completed') AS arcade_done,
         countIf(event = 'reference_opened') AS reference_views,
@@ -232,7 +238,7 @@ export const queries = (days) => {
     // posthog-react-native's first launch after an install. It fires before the brand is registered, so the brand
     // comes from the app's bundle id ($app_namespace) and the platform from $os (iOS and iPadOS are ios)
     installs: `SELECT ${DAY} AS day,
-        multiIf(properties.$app_namespace LIKE '%icubasics%', 'icu', properties.$app_namespace LIKE '%rnbasics%', 'rn', properties.$app_namespace LIKE '%medicbasics%', 'medic', properties.$app_namespace LIKE '%erbasics%', 'er', properties.$app_namespace LIKE '%respiratorybasics%', 'rt', properties.$app_namespace LIKE '%ekgtechbasics%', 'ekg', properties.$app_namespace LIKE '%npbasics%', 'np', properties.$app_namespace LIKE '%pharmtechbasics%', 'pharm', properties.$app_namespace LIKE '%medlabbasics%', 'lab', '') AS brand,
+        multiIf(properties.$app_namespace LIKE '%icubasics%', 'icu', properties.$app_namespace LIKE '%rnbasics%', 'rn', properties.$app_namespace LIKE '%medicbasics%', 'medic', properties.$app_namespace LIKE '%erbasics%', 'er', properties.$app_namespace LIKE '%respiratorybasics%', 'rt', properties.$app_namespace LIKE '%ekgtechbasics%', 'ekg', properties.$app_namespace LIKE '%npbasics%', 'np', properties.$app_namespace LIKE '%pharmtechbasics%', 'pharm', properties.$app_namespace LIKE '%medlabbasics%', 'lab', properties.$app_namespace LIKE '%crnabasics%', 'crna', properties.$app_namespace LIKE '%pabasics%', 'pa', properties.$app_namespace LIKE '%gradschoolbasics%', 'grad', '') AS brand,
         if(properties.$os = 'Android', 'android', 'ios') AS platform, count() AS installs
       FROM events WHERE ${since} AND event = 'Application Installed' AND ${NOT_ROBOT} AND ${NOT_LEFT_OUT}
       GROUP BY day, brand, platform HAVING day >= toDate('${from}') AND brand != '' ORDER BY day LIMIT 50000`,
@@ -307,10 +313,10 @@ export function toLines({ daily, weekly, newUsers, installs, sites }) {
   const apps = new Map();
   const app = (r) => {
     const k = `${String(r.day).slice(0, 10)}|${r.brand}|${r.platform}`;
-    if (!apps.has(k)) apps.set(k, { date: String(r.day).slice(0, 10), kind: 'app', brand: r.brand, platform: r.platform, dau: 0, wau: 0, leftOut: 0, leftOutOwn: 0, newUsers: 0, firstSeen: 0, firstQuiz: 0, day2: 0, installs: 0, opens: 0, answers: 0, quizzes: 0, quizzesDone: 0, mocks: 0, mocksDone: 0, onboarded: 0, started: 0, reachedFive: 0, activated: 0, moreStarted: 0, first10: 0, engaged: 0, leftRun: 0, resumed: 0, drills: 0, fromSite: 0, rateLinks: 0, reviewPrompts: 0, paywall: 0, arcadePlays: 0, arcadeDone: 0, referenceViews: 0, sheetViews: 0, sheetPdfs: 0, sheetShares: 0 });
+    if (!apps.has(k)) apps.set(k, { date: String(r.day).slice(0, 10), kind: 'app', brand: r.brand, platform: r.platform, dau: 0, wau: 0, leftOut: 0, leftOutOwn: 0, newUsers: 0, firstSeen: 0, firstQuiz: 0, day2: 0, installs: 0, opens: 0, answers: 0, quizzes: 0, quizzesDone: 0, mocks: 0, mocksDone: 0, onboarded: 0, started: 0, reachedFive: 0, activated: 0, moreStarted: 0, first10: 0, engaged: 0, leftRun: 0, resumed: 0, drills: 0, fromSite: 0, rateLinks: 0, reviewPrompts: 0, paywall: 0, checkouts: 0, purchases: 0, trials: 0, backedOut: 0, arcadePlays: 0, arcadeDone: 0, referenceViews: 0, sheetViews: 0, sheetPdfs: 0, sheetShares: 0 });
     return apps.get(k);
   };
-  for (const r of daily) Object.assign(app(r), { dau: num(r.dau), opens: num(r.opens), answers: num(r.answers), quizzes: num(r.quizzes), quizzesDone: num(r.quizzes_done), mocks: num(r.mocks), mocksDone: num(r.mocks_done), onboarded: num(r.onboarded), started: num(r.started), reachedFive: num(r.reached_five), moreStarted: num(r.more_started), first10: num(r.first10), engaged: num(r.engaged), leftRun: num(r.left_run), resumed: num(r.resumed), drills: num(r.drills), fromSite: num(r.from_site), rateLinks: num(r.rate_links), reviewPrompts: num(r.review_prompts), paywall: num(r.paywall), arcadePlays: num(r.arcade_plays), arcadeDone: num(r.arcade_done), referenceViews: num(r.reference_views), sheetViews: num(r.sheet_views), sheetPdfs: num(r.sheet_pdfs), sheetShares: num(r.sheet_shares) });
+  for (const r of daily) Object.assign(app(r), { dau: num(r.dau), opens: num(r.opens), answers: num(r.answers), quizzes: num(r.quizzes), quizzesDone: num(r.quizzes_done), mocks: num(r.mocks), mocksDone: num(r.mocks_done), onboarded: num(r.onboarded), started: num(r.started), reachedFive: num(r.reached_five), moreStarted: num(r.more_started), first10: num(r.first10), engaged: num(r.engaged), leftRun: num(r.left_run), resumed: num(r.resumed), drills: num(r.drills), fromSite: num(r.from_site), rateLinks: num(r.rate_links), reviewPrompts: num(r.review_prompts), paywall: num(r.paywall), checkouts: num(r.checkouts), purchases: num(r.purchases), trials: num(r.trials), backedOut: num(r.backed_out), arcadePlays: num(r.arcade_plays), arcadeDone: num(r.arcade_done), referenceViews: num(r.reference_views), sheetViews: num(r.sheet_views), sheetPdfs: num(r.sheet_pdfs), sheetShares: num(r.sheet_shares) });
   for (const r of weekly ?? []) Object.assign(app(r), { wau: num(r.wau), leftOut: num(r.left_out), leftOutOwn: num(r.left_out_own) });
   for (const r of newUsers ?? []) Object.assign(app(r), { newUsers: num(r.new_users), firstSeen: num(r.first_seen), firstQuiz: num(r.first_quiz), day2: num(r.day2), activated: num(r.activated) });
   for (const r of installs ?? []) app(r).installs = num(r.installs);
