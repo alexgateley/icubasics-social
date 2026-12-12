@@ -1,0 +1,14 @@
+💉 Norepi drip math: 8 mcg/min on a 4 mg/250 mL bag = how many mL/h?
+
+Work it out before you swipe. Answer: 30 mL/h.
+1. 4 mg = 4,000 mcg
+2. 4,000 ÷ 250 = 16 mcg/mL
+3. 8 mcg/min × 60 = 480 mcg/h
+4. 480 ÷ 16 = 30 mL/h
+
+ICU Basics has drip cards for 46 infusions with start dose, titration, max and a dose ↔ mL/h converter. Always check against your order, bag label and pump library.
+
+📲 ICU Basics on the App Store and Google Play. Link in bio.
+Save this for your next drip 🔖
+
+#icunurse #criticalcarenursing #nursingschool #ccrn #dripcalculations

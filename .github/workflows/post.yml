@@ -22,9 +22,9 @@ on:
         description: 'Post a specific date (YYYY-MM-DD) now, skipping the 7 AM check'
         required: false
       kind:
-        description: 'qotd = Question of the Day (7 AM), short = explainer short (noon), afternoon = second explainer series (3 PM), feature = evening feature Reel (6 PM)'
+        description: 'qotd = Question of the Day (7 AM), short = explainer short (noon), afternoon = second explainer series (3 PM), feature = evening feature Reel (6 PM), carousel = feature carousel only (it also posts in the noon short run)'
         type: choice
-        options: [qotd, short, afternoon, feature]
+        options: [qotd, short, afternoon, feature, carousel]
         default: qotd
       dry_run:
         description: 'Only log what would be posted'

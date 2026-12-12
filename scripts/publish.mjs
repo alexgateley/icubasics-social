@@ -10,6 +10,7 @@
 //   KIND=feature node scripts/publish.mjs   # post today's feature Reel (from 6 PM America/Chicago)
 //   KIND=short node scripts/publish.mjs     # post today's explainer short (from noon America/Chicago)
 //   KIND=afternoon node scripts/publish.mjs # post today's afternoon explainer short (from 3 PM America/Chicago)
+//   KIND=carousel node scripts/publish.mjs  # post today's feature carousel only (the noon short run also posts it)
 //
 // Environment:
 //   IG_ACCESS_TOKEN   long-lived token from the Meta app dashboard (Instagram API with Instagram Login)
@@ -300,6 +301,55 @@ async function publishScheduled(kindName) {
   console.log(`Published ${label}: media id ${mediaId}`);
 }
 
+// Feature carousels (Alex 2026-12-11): Sunday and Wednesday from noon Chicago, from carousels/<brand>/. schedule.json maps
+// a date to a folder with caption.txt and slides.txt (one image URL per line, 1080x1350 JPEGs hosted in
+// basics-social-videos, since this repo's Pages site no longer deploys). They post inside the noon short run, so no
+// extra workflow runs or API jobs; KIND=carousel posts one on its own (manual runs).
+const CAROUSEL_HOUR = 12;
+async function publishCarousel() {
+  const now = localParts();
+  const date = forcedDate || now.date;
+  if (!forcedDate && !dryRun && now.hour < CAROUSEL_HOUR) { console.log(`It is ${now.hour}:00 in ${TZ}; carousels post from ${CAROUSEL_HOUR}:00. Nothing to do.`); return; }
+  const brandDir = `carousels/${brand}`;
+  const schedulePath = path.join(brandDir, 'schedule.json');
+  if (!fs.existsSync(schedulePath)) { console.log(`No carousels prepared for ${brand}.`); return; }
+  const folder = JSON.parse(fs.readFileSync(schedulePath, 'utf8'))[date];
+  if (!folder) { console.log(`No ${brand} carousel scheduled for ${date}.`); return; }
+  const marker = path.join(publishedDir, `${date}-carousel.json`);
+  if (fs.existsSync(marker)) { console.log(`${date} carousel was already posted (${marker}).`); return; }
+  if (!dryRun && (!token || !userId)) fail('IG_ACCESS_TOKEN and IG_USER_ID must both be set');
+  const caption = readCaption(path.join(brandDir, folder, 'caption.txt'));
+  const slides = fs.readFileSync(path.join(brandDir, folder, 'slides.txt'), 'utf8').split('\n').map((l) => l.trim()).filter(Boolean);
+  if (slides.length < 2 || slides.length > 10) fail(`${folder}: a carousel needs 2 to 10 slides, found ${slides.length}`);
+  console.log(`Posting ${brand} ${date} carousel (${folder}, ${slides.length} slides)`);
+  slides.forEach((s) => console.log(`  ${s}`));
+  if (dryRun) {
+    // A dry run still checks the images are online (plain HEAD requests, no Instagram API calls)
+    for (const s of slides) await assertReachable(s);
+    console.log(`All ${slides.length} slides are online.\nDRY RUN: not calling the API.\n${caption}`);
+    return;
+  }
+  for (const s of slides) await assertReachable(s);
+  const children = [];
+  for (const image_url of slides) {
+    const { id } = await api(`${userId}/media`, { image_url, is_carousel_item: 'true' });
+    children.push(id);
+  }
+  const { id: creationId } = await api(`${userId}/media`, { media_type: 'CAROUSEL', children: children.join(','), caption });
+  await waitForContainer(creationId, 20, 3000);
+  const { id: mediaId } = await api(`${userId}/media_publish`, { creation_id: creationId });
+  writeMarker(marker, { date, folder, mediaId, kind: 'carousel' });
+  console.log(`Published carousel: media id ${mediaId}`);
+}
+
+// The noon run posts the explainer short and then the carousel; one failing does not stop the other
+async function publishNoon() {
+  let failed = false;
+  try { await publishScheduled('short'); } catch (e) { console.error(`ERROR (short): ${e.message}`); failed = true; }
+  try { await publishCarousel(); } catch (e) { console.error(`ERROR (carousel): ${e.message}`); failed = true; }
+  if (failed) process.exit(1);
+}
+
 // The 7 AM slot is RETIRED (Alex 2026-11-27: "the 7 am slot I dont want anymore, no question reels"): no morning short,
 // no question Reel and no Sunday recap. GitHub's backup cron still runs kind=qotd by default, so this must stay a no-op.
 // To bring it back, set QOTD_RETIRED=false (and reload the com.icubasics.qotd launch agent from LaunchAgents/disabled/).
@@ -315,4 +365,4 @@ async function publishMorningAndToday() {
 }
 
 const mode = process.argv[2] ?? 'post';
-(mode === 'refresh' ? refreshToken() : mode === 'check' ? checkAccess() : SCHEDULED[kind] ? publishScheduled(kind) : publishMorningAndToday()).catch((e) => fail(e.message));
+(mode === 'refresh' ? refreshToken() : mode === 'check' ? checkAccess() : kind === 'short' ? publishNoon() : kind === 'carousel' ? publishCarousel() : SCHEDULED[kind] ? publishScheduled(kind) : publishMorningAndToday()).catch((e) => fail(e.message));

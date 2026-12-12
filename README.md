@@ -264,3 +264,13 @@ their own coming-soon sites yet, so their pages in `comment-keywords.json` are f
 rnbasics.com, and the DM says so ("on ICU Basics' site, our sister app").
 
 Tests: `node --test scripts/comment-replies.test.mjs` (fake Instagram, no network).
+
+## Feature carousels (from 2026-12-13)
+
+Sunday and Wednesday from noon Chicago, all nine accounts (Alex, 2026-12-11). `carousels/<brand>/schedule.json` maps a
+date to a folder with `caption.txt` and `slides.txt` (one image URL per line; the 1080×1350 JPEGs live in
+basics-social-videos `carousels/<brand>/<post>/`, since this repo's Pages site no longer deploys). They post inside the
+noon short run (`KIND=short` runs the short, then the carousel), so there is no extra kick or launch agent;
+`KIND=carousel` posts one alone. Marker: `published*/<date>-carousel.json`. Add one with
+`node scripts/add-carousel.mjs <brand> <date> <post> <slides> <caption file>` after pushing its slides.
+Slides are made in ~/basics-growth-work/social-carousels (posts-light.js, carousel-light.html, render-light.mjs).
