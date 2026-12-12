@@ -1,0 +1,13 @@
+📈 7 QRS complexes in a 6-second strip. What is the heart rate?
+
+Work it out before you swipe. Answer: 70/min.
+1. 6 seconds = 30 large boxes at 25 mm/s
+2. Count the QRS inside the window: 7
+3. 7 × 10 = 70/min
+Best for irregular rhythms like A-fib. It gives an average, not beat to beat.
+
+EKG Tech Basics has heart rate calculators (six-second and box methods), lead placement sheets and CET practice questions.
+📲 EKG Tech Basics on the App Store and Google Play. Link in bio.
+Save this for your next strip. 🔖
+
+#ekgtech #ekg #cardiacmonitor #nhacet #ecg

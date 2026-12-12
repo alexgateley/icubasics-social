@@ -1,0 +1,14 @@
+🩺 Septic shock with a BP of 90/50. Is the MAP at goal?
+
+Work it out before you swipe. Answer: No, MAP 63.
+1. 2 × 50 = 100
+2. 90 + 100 = 190
+3. 190 ÷ 3 = 63 mm Hg
+4. Under the usual 65 starting target
+70 is the plain average of 90 and 50. Diastole counts twice: the heart spends longer in it.
+
+ER Basics has a MAP calculator that flags the septic shock target, plus 148 calculators and 46 drip cards.
+📲 ER Basics on the App Store and Google Play. Link in bio.
+Save this for your next sepsis alert. 🔖
+
+#ernurse #emergencynursing #cen #nursing #ernursing

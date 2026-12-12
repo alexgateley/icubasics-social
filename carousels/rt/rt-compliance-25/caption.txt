@@ -1,0 +1,13 @@
+🫁 Tidal volume 500, plateau 25, PEEP 5. What is the static compliance?
+
+Work it out before you swipe. Answer: 25 mL/cmH₂O.
+1. 25 − 5 = 20 cmH₂O
+2. 500 ÷ 20 = 25 mL/cmH₂O
+3. Normal 50–100: these lungs are stiff
+17 adds PEEP instead of subtracting it. 20 leaves PEEP out. Under 30: think ARDS, fibrosis, edema, pneumothorax.
+
+Respiratory Basics has a static compliance calculator with the causes of a low one, plus ventilator sheets for the NBRC exams.
+📲 Respiratory Basics on the App Store and Google Play. Link in bio.
+Save this for the TMC. 🔖
+
+#respiratorytherapy #rtstudent #nbrc #respiratorytherapist #tmc

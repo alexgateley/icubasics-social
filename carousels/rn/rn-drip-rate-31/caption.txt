@@ -1,0 +1,13 @@
+💧 Dosage calc: 1,000 mL over 8 hours on 15 gtt/mL tubing. How many gtt/min?
+
+Work it out before you swipe. Answer: 31 gtt/min.
+1. 8 hours = 480 min
+2. 1,000 × 15 = 15,000
+3. 15,000 ÷ 480 = 31.25 → 31 gtt/min
+125 is the mL/h. You can’t give a partial drop, so round to the whole drop.
+
+RN Basics has a drip rate calculator and a Dosage Calculation for the Exam sheet with worked examples.
+📲 RN Basics on the App Store and Google Play. Link in bio.
+Save this for dosage calc. 🔖
+
+#nclex #nursingstudent #nclexrn #nursingschool #ngn

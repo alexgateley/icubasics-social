@@ -1,0 +1,13 @@
+🔬 RBC 4.0, Hgb 12, Hct 36. What is the MCV?
+
+Work it out before you swipe. Answer: 90 fL.
+1. 36 ÷ 4.0 × 10 = 90 fL: normocytic
+2. MCH = 12 ÷ 4.0 × 10 = 30 pg
+3. Rule of three: 12 × 3 = 36 = Hct ✓
+30 is the MCH, 33 the MCHC. The rule of three only holds for normocytic, normochromic cells.
+
+MedLab Basics has a red cell indices calculator with the rule-of-three check, plus hematology sheets for the ASCP MLS.
+📲 MedLab Basics on the App Store and Google Play. Link in bio.
+Save this for the MLS exam. 🔖
+
+#medlab #mls #medicallaboratoryscientist #ascp #labtech
