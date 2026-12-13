@@ -657,5 +657,24 @@
     "lab": {
       "APP": "Here's MedLab Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.medlabbasics\nWebsite: https://medlabbasics.com"
     }
+  },
+  "_aboutTrialOffer": "Alex 2026-12-13: every DM for a listed brand ends with the trial code line until the end date (UTC, exclusive). Codes: TRY7DAYS on Google Play for all nine apps (7-day trial on the app own Monthly, 2,000 uses, Dec 14 2026 to Jan 12 2027); on the App Store only ICU Basics has it until Apple approves the other subscriptions (then add them to iosBrands). One use per account is enforced by the stores.",
+  "trialOffer": {
+    "code": "TRY7DAYS",
+    "until": "2027-01-12",
+    "brands": [
+      "icu",
+      "rn",
+      "medic",
+      "rt",
+      "er",
+      "ekg",
+      "np",
+      "pharm",
+      "lab"
+    ],
+    "iosBrands": [
+      "icu"
+    ]
   }
 }

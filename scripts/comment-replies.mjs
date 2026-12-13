@@ -149,7 +149,23 @@ const siteBrand = (url, config) => Object.keys(config.sites).find((b) => new URL
 /** The DM text for a keyword on one brand, or null when that brand has no page for it. A page is a path on the brand's
  * own site ("/sheets/x.html") or a full URL on a sister brand's site ("https://icubasics.com/sheets/x.html"), which the
  * DM names honestly ("on ICU Basics' site, our sister app"). */
-export function messageFor(key, brand, config = CONFIG) {
+// The Pro trial code line (comment-keywords.json trialOffer, Alex 2026-12-13): "here is a link to the app, try for
+// free with code ...". Added to every DM of a listed brand until the end date; the stores hold one use per account.
+export function trialLine(brand, config = CONFIG, now = new Date(), key = 'APP') {
+  const t = config.trialOffer;
+  if (!t?.code || !t.brands?.includes(brand) || now >= new Date(`${t.until}T00:00:00Z`)) return '';
+  const where = t.iosBrands?.includes(brand) ? '' : ' (Android now, iPhone soon)';
+  // APP already lists the store links; a topic DM gets the app's site home (its store buttons)
+  const app = key === 'APP' ? '' : `\nGet ${config.brandNames[brand]}: ${config.sites[brand]}`;
+  return `\n\nTry Pro free for 7 days with code ${t.code}${where}: in the app, Settings → Redeem a code. After 7 days it renews at the regular monthly price unless you cancel.${app}`;
+}
+
+export function messageFor(key, brand, config = CONFIG, now = new Date()) {
+  const text = baseMessage(key, brand, config);
+  return text ? text + trialLine(brand, config, now, key) : text;
+}
+
+function baseMessage(key, brand, config) {
   // A whole message set for this brand and keyword (comment-keywords.json messages), e.g. rt APP
   const custom = config.messages?.[brand]?.[key];
   if (custom) return custom;

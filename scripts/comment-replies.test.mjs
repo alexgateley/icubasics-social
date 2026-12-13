@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { matchKeyword, messageFor, ctaFromCaption } from './comment-replies.mjs';
+import { matchKeyword, messageFor, trialLine, ctaFromCaption } from './comment-replies.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const repo = path.resolve(here, '..');
@@ -51,10 +51,10 @@ test('APP / LINK / FREE send the site home (the store buttons) with a natural li
   assert.equal(matchKeyword('free'), 'APP');
   assert.equal(matchKeyword('sepsis link'), 'SEPSIS');
   // Alex 2026-12-02: APP sends the app's own store links, not the site home
-  assert.equal(messageFor('APP', 'rn'), "Here's RN Basics 👇\nApp Store: https://apps.apple.com/app/id6817038868\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.rnbasics\nWebsite: https://rnbasics.com");
-  assert.equal(messageFor('APP', 'icu'), "Here's ICU Basics 👇\nApp Store: https://apps.apple.com/app/id6809866200\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.icubasics\nWebsite: https://icubasics.com");
+  assert.equal(messageFor('APP', 'rn', undefined, new Date('2027-02-01')), "Here's RN Basics 👇\nApp Store: https://apps.apple.com/app/id6817038868\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.rnbasics\nWebsite: https://rnbasics.com");
+  assert.equal(messageFor('APP', 'icu', undefined, new Date('2027-02-01')), "Here's ICU Basics 👇\nApp Store: https://apps.apple.com/app/id6809866200\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.icubasics\nWebsite: https://icubasics.com");
   assert.match(messageFor('APP', 'medic'), /App Store: https:\/\/apps\.apple\.com\/app\/id6817189556\nGoogle Play: .*com\.alex\.medicbasics/);
-  assert.doesNotMatch(messageFor('APP', 'rn'), /\bfree\b/i);
+  assert.doesNotMatch(messageFor('APP', 'rn', undefined, new Date('2027-02-01')), /\bfree\b/i, 'no "free" once the trial code is over');
   assert.match(messageFor('SEPSIS', 'rn'), /^Here's your sepsis/);
 });
 
@@ -62,16 +62,16 @@ test('rt: respiratorybasics.com has no pages yet, so DMs name ICU Basics as the 
   assert.equal(config.sites.rt, 'https://respiratorybasics.com');
   assert.equal(config.brandNames.rt, 'RT Basics');
   // APP on rt: the RT Basics app itself (Alex 2026-11-20), not the sister site; on both stores since 2026-12-02
-  const app = messageFor('APP', 'rt');
+  const app = messageFor('APP', 'rt', undefined, new Date('2027-02-01'));
   assert.match(app, /App Store: https:\/\/apps\.apple\.com\/app\/id6835315510\n/);
   assert.match(app, /Google Play: https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.alex\.respiratorybasics\n/);
   assert.match(app, /Website: https:\/\/respiratorybasics\.com$/);
   assert.doesNotMatch(app, /coming soon|6809866200/);
   assert.equal(messageFor('LINK', 'rt'), null, 'aliases map to APP before messageFor; LINK itself is no keyword');
-  assert.equal(messageFor(matchKeyword('link please'), 'rt'), app);
+  assert.equal(messageFor(matchKeyword('link please'), 'rt', undefined, new Date('2027-02-01')), app);
   assert.match(messageFor('POTASSIUM', 'rt'), /on ICU Basics' site.*\nhttps:\/\/icubasics\.com\/sheets\/electrolytes\.html/s);
   for (const key of Object.keys(config.keywords)) {
-    const m = messageFor(key, 'rt');
+    const m = messageFor(key, 'rt', undefined, new Date('2027-02-01'));
     if (m && key !== 'APP') assert.ok(!m.includes('respiratorybasics.com'), key);
   }
 });
@@ -130,12 +130,12 @@ test('a system-user account (EAA...) reads through graph.facebook.com; er sends 
 });
 
 test('ekg, np, pharm, lab: pages are full URLs on a sister site, and the DM names that site', () => {
-  assert.equal(messageFor('EKG', 'ekg'), "Here's your rhythm cheat sheet on ICU Basics' site, our sister app 👇\nhttps://icubasics.com/sheets/rhythm-gallery.html\n\nEducation only; follow your institution's protocols.");
+  assert.equal(messageFor('EKG', 'ekg', undefined, new Date('2027-02-01')), "Here's your rhythm cheat sheet on ICU Basics' site, our sister app 👇\nhttps://icubasics.com/sheets/rhythm-gallery.html\n\nEducation only; follow your institution's protocols.");
   assert.match(messageFor('PHARM', 'pharm'), /^Here's your drug classes cheat sheet on RN Basics' site, our sister app 👇\nhttps:\/\/rnbasics\.com\/sheets\/pharm-classes-suffixes\.html\n/);
   assert.match(messageFor('LABS', 'lab'), /on RN Basics' site.*\nhttps:\/\/rnbasics\.com\/sheets\/lab-values\.html/s);
   assert.match(messageFor('DKA', 'np'), /on ICU Basics' site.*\nhttps:\/\/icubasics\.com\/sheets\/dka-hhs\.html/s);
   assert.equal(messageFor('SEPSIS', 'ekg'), null);
-  assert.equal(messageFor('APP', 'lab'), "Here's MedLab Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.medlabbasics\nWebsite: https://medlabbasics.com", 'MedLab is on Google Play only: APP gives that store link and its site');
+  assert.equal(messageFor('APP', 'lab', undefined, new Date('2027-02-01')), "Here's MedLab Basics 👇\nGoogle Play: https://play.google.com/store/apps/details?id=com.alex.medlabbasics\nWebsite: https://medlabbasics.com", 'MedLab is on Google Play only: APP gives that store link and its site');
   assert.equal(matchKeyword('12 lead qtc'), 'QTC');
   assert.equal(matchKeyword('high alert'), 'ALERT');
   for (const b of ['ekg', 'np', 'pharm', 'lab']) {
@@ -196,4 +196,14 @@ test('ctaFromCaption reads the keyword and the promise', () => {
   assert.deepEqual(ctaFromCaption('Big text\n💬 Comment PRESSORS and I’ll DM you the vasopressor cheat sheet.'),
     { keyword: 'PRESSORS', word: 'PRESSORS', promise: 'the vasopressor cheat sheet' });
   assert.equal(ctaFromCaption('No ask here'), null);
+});
+
+test('trial code line: every DM of a listed brand until the end date, iPhone note where Apple has no code yet', () => {
+  const during = new Date('2026-12-20');
+  const icu = messageFor('APP', 'icu', undefined, during);
+  assert.match(icu, /Try Pro free for 7 days with code TRY7DAYS: in the app, Settings → Redeem a code\. After 7 days it renews at the regular monthly price unless you cancel\.$/);
+  assert.match(messageFor('APP', 'rn', undefined, during), /code TRY7DAYS \(Android now, iPhone soon\)/);
+  assert.match(messageFor('SEPSIS', 'medic', undefined, during), /protocols\.\n\nTry Pro free.*unless you cancel\.\nGet Medic Basics: https:\/\/medicbasics\.com$/s);
+  assert.equal(trialLine('rn', undefined, new Date('2027-01-12T00:00:00Z')), '', 'ends at the start of Jan 12 UTC');
+  assert.equal(messageFor('STEMI', 'rn', undefined, during), null, 'no page still means no DM');
 });
