@@ -155,9 +155,10 @@ export function trialLine(brand, config = CONFIG, now = new Date(), key = 'APP')
   const t = config.trialOffer;
   if (!t?.code || !t.brands?.includes(brand) || now >= new Date(`${t.until}T00:00:00Z`)) return '';
   const where = t.iosBrands?.includes(brand) ? '' : ' (Android now, iPhone soon)';
+  // No renewal sentence (Alex 2026-12-16): it made the DM too long, and the store's own sheet shows the renewal terms
   // APP already lists the store links; a topic DM gets the app's site home (its store buttons)
   const app = key === 'APP' ? '' : `\nGet ${config.brandNames[brand]}: ${config.sites[brand]}`;
-  return `\n\nTry Pro free for 7 days with code ${t.code}${where}: in the app, Settings → Redeem a code. After 7 days it renews at the regular monthly price unless you cancel.${app}`;
+  return `\n\nTry Pro free for 7 days with code ${t.code}${where}: in the app, Settings → Redeem a code.${app}`;
 }
 
 export function messageFor(key, brand, config = CONFIG, now = new Date()) {
