@@ -675,7 +675,8 @@
     ],
     "iosBrands": [
       "icu",
-      "rt"
+      "rt",
+      "ekg"
     ]
   }
 }
