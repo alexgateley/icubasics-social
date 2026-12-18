@@ -64,6 +64,9 @@ const DIR = process.env.ANALYTICS_DIR || path.join(os.homedir(), 'basics-growth-
 const fixtures = process.env.FIXTURES === '1';
 // Reels older than this keep their last stored numbers instead of being fetched every night
 const INSIGHTS_DAYS = Number(process.env.INSIGHTS_DAYS || 120);
+// IG_FOLLOWERS_ONLY=1 (Basics Social nightly.sh, Alex 2026-12-18): one profile call per Instagram account, no Reels,
+// insights or follower history; saved Reel lines are kept
+const IG_FOLLOWERS_ONLY = process.env.IG_FOLLOWERS_ONLY === '1';
 const REFRESH_DAYS = 7;
 
 // --only instagram skips YouTube. Anything else starting with -- stops here, before any call, so a typo can never become a full fetch.
@@ -76,7 +79,7 @@ if ((onlyAt >= 0 && only !== 'instagram') || positional.some((a) => a.startsWith
   process.exit(2);
 }
 // A partial run asks about only some Reels or sources, so what it did not ask about (or could not read) must keep its lines.
-const partial = Boolean(only) || process.env.INSIGHTS_DAYS !== undefined;
+const partial = Boolean(only) || process.env.INSIGHTS_DAYS !== undefined || IG_FOLLOWERS_ONLY;
 
 // Keychain names IG_USER_ID<suffix> / IG_ACCESS_TOKEN<suffix> (sh scripts/setup-keychain.sh <account>).
 // userId is the account's Instagram user ID (not secret), used when the keychain has a token but no ID.
@@ -196,6 +199,11 @@ async function fetchInstagram(acct, state) {
   token = await maybeRefresh(acct, token, state);
   // Always the account's own ID, never `me` (a system-user token's `me` is the system user, not the Instagram account)
   const profile = await ig(token, userId, { fields: 'id,username,followers_count,media_count' });
+  if (IG_FOLLOWERS_ONLY) {
+    log(`${acct.label}: ${profile.followers_count} followers (followers only)`);
+    status(state, acct, 'ok', 'followers only');
+    return { account: { date: today, platform: 'instagram', account: acct.account, followers: profile.followers_count, mediaCount: profile.media_count }, rows: [], metas: {}, history: [] };
+  }
   const cutoff = Date.now() - INSIGHTS_DAYS * 86400000;
   const reels = [];
   let next = `${userId}/media`;
