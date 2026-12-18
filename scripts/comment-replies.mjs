@@ -314,6 +314,9 @@ async function runAccount(acct, state, budget) {
 }
 
 async function main() {
+  // All Instagram DMs are off (Alex 2026-12-18, after @respiratorytherapybasics was disabled): nothing is read or sent
+  // unless DMS_ON=1 is set on purpose. The launchd job com.icubasics.comments is unloaded too.
+  if (process.env.DMS_ON !== '1') { console.log(`${new Date().toISOString()} DMs are off (Alex 2026-12-18); nothing read or sent`); return; }
   const state = readState();
   let budget = MAX_SENDS;
   let failed = false;

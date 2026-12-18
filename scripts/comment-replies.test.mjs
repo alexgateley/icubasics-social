@@ -18,7 +18,7 @@ function run(env = {}, args = []) {
   const logFile = path.join(dir, 'calls.log');
   fs.writeFileSync(logFile, '');
   const r = spawnSync(process.execPath, ['--import', path.join(here, 'comment-replies-fake-api.mjs'), path.join(here, 'comment-replies.mjs'), ...args], {
-    encoding: 'utf8', timeout: 30000, env: { ...process.env, ACCOUNTS: 'icu', COMMENTS_STATE: path.join(dir, 'state.json'), FAKE_LOG: logFile, DRY_RUN: '', ...env },
+    encoding: 'utf8', timeout: 30000, env: { ...process.env, ACCOUNTS: 'icu', COMMENTS_STATE: path.join(dir, 'state.json'), FAKE_LOG: logFile, DRY_RUN: '', DMS_ON: '1', ...env },
   });
   const statePath = path.join(dir, 'state.json');
   return { dir, status: r.status, out: r.stdout + r.stderr, calls: fs.readFileSync(logFile, 'utf8').split('\n').filter(Boolean), state: fs.existsSync(statePath) ? JSON.parse(fs.readFileSync(statePath, 'utf8')) : null };
