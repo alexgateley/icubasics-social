@@ -67,6 +67,8 @@ const INSIGHTS_DAYS = Number(process.env.INSIGHTS_DAYS || 120);
 // IG_FOLLOWERS_ONLY=1 (Basics Social nightly.sh, Alex 2026-12-18): one profile call per Instagram account, no Reels,
 // insights or follower history; saved Reel lines are kept
 const IG_FOLLOWERS_ONLY = process.env.IG_FOLLOWERS_ONLY === '1';
+// IG_OFF=1 (Alex 2026-12-22, "stop all auto interactions to our instagrams"): no Instagram call at all, not even followers
+const IG_OFF = process.env.IG_OFF === '1';
 const REFRESH_DAYS = 7;
 
 // --only instagram skips YouTube. Anything else starting with -- stops here, before any call, so a typo can never become a full fetch.
@@ -79,7 +81,7 @@ if ((onlyAt >= 0 && only !== 'instagram') || positional.some((a) => a.startsWith
   process.exit(2);
 }
 // A partial run asks about only some Reels or sources, so what it did not ask about (or could not read) must keep its lines.
-const partial = Boolean(only) || process.env.INSIGHTS_DAYS !== undefined || IG_FOLLOWERS_ONLY;
+const partial = Boolean(only) || process.env.INSIGHTS_DAYS !== undefined || IG_FOLLOWERS_ONLY || IG_OFF;
 
 // Keychain names IG_USER_ID<suffix> / IG_ACCESS_TOKEN<suffix> (sh scripts/setup-keychain.sh <account>).
 // userId is the account's Instagram user ID (not secret), used when the keychain has a token but no ID.
@@ -439,7 +441,7 @@ async function fetchAll() {
   const state = readJson(file('state.json'), {});
   const results = [];
   let errors = 0;
-  for (const acct of IG_ACCOUNTS) {
+  for (const acct of IG_OFF ? [] : IG_ACCOUNTS) {
     try { const r = await fetchInstagram(acct, state); if (r) results.push(r); } catch (e) { errors++; log(`ERROR ${acct.label}: ${scrub(e.message)}`); status(state, acct, 'error', scrub(e.message)); }
   }
   for (const channel of only === 'instagram' ? [] : Object.values(CHANNELS)) {
