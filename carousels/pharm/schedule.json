@@ -1,4 +1,10 @@
 {
   "2026-12-13": "pharm-days-supply-30",
-  "2026-12-16": "pharm-dilution-50"
+  "2026-12-16": "pharm-dilution-50",
+  "2026-12-27": "pharm-alligation-20",
+  "2026-12-30": "pharm-tramadol-civ",
+  "2027-01-01": "pharm-ndc-segments",
+  "2027-01-03": "pharm-toprol-xl",
+  "2027-01-06": "pharm-pseudoephedrine-id",
+  "2027-01-08": "pharm-sig-gtt-ou"
 }

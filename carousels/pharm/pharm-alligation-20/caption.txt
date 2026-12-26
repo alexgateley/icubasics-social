@@ -1,0 +1,13 @@
+⚗️ Make 120 g of 2.5% from a 10% and a 1% product. How much 10% do you need?
+
+Work it out before you swipe. Answer: 20 g.
+1. 10% gets 2.5 − 1 = 1.5 parts
+2. 1% gets 10 − 2.5 = 7.5 parts (9 total)
+3. 120 × 1.5 ÷ 9 = 20 g of 10%, 100 g of 1%
+100 g is the 1%. Check it: (20 × 10% + 100 × 1%) ÷ 120 = 2.5%.
+
+Pharm Tech Basics has an alligation calculator that shows the parts and the amounts, plus a Pharmacy Math sheet.
+Save this for the PTCE. 🔖
+Pharm Tech Basics is on the App Store and Google Play.
+
+#pharmacytech #pharmacytechnician #ptce #pharmacy #pharmtech

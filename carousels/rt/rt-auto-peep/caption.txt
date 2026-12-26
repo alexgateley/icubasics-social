@@ -1,0 +1,14 @@
+🫁 Look at the flow trace. What is wrong with this breath?
+
+Pick one before you swipe. Answer: Auto-PEEP (air trapping).
+1. Air is still leaving: it gets trapped
+2. Measure it with an end-expiratory hold
+3. Total PEEP − set PEEP = auto-PEEP
+4. Lower the rate, shorten inspiration, treat bronchospasm
+Hypotension or PEA with trapped air: disconnect briefly to let it out.
+
+Respiratory Basics has interactive waveforms in the Reference tab: volume control, pressure control, auto-PEEP, asynchrony, capnography and more.
+Save this for your next vent check. 🔖
+Respiratory Basics is on the App Store and Google Play.
+
+#respiratorytherapy #rtstudent #nbrc #respiratorytherapist #rrt

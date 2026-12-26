@@ -1,0 +1,13 @@
+🫁 ARDS, male, 178 cm. What is a 6 mL/kg tidal volume?
+
+Work it out before you swipe. Answer: About 440 mL.
+1. PBW (male) = 50 + 0.91 × (178 − 152.4)
+2. ≈ 73 kg
+3. 73 × 6 = about 440 mL
+A 100 kg patient of the same height gets the same tidal volume: lungs grow with height, not weight.
+
+Respiratory Basics has an IBW/PBW calculator that gives the 6 mL/kg tidal volume, plus ventilator and ARDS sheets.
+Save this for your next ARDS vent. 🔖
+Respiratory Basics is on the App Store and Google Play.
+
+#respiratorytherapy #rtstudent #nbrc #respiratorytherapist #rrt

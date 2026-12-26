@@ -1,4 +1,10 @@
 {
   "2026-12-13": "ekg-six-second-70",
-  "2026-12-16": "ekg-boxes-75"
+  "2026-12-16": "ekg-boxes-75",
+  "2026-12-27": "ekg-target-hr-153",
+  "2026-12-30": "ekg-v1-placement",
+  "2027-01-01": "ekg-wenckebach",
+  "2027-01-03": "ekg-inferior-stemi",
+  "2027-01-06": "ekg-av-node-delay",
+  "2027-01-08": "ekg-artifact-right-arm"
 }

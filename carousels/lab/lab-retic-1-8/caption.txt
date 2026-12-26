@@ -1,0 +1,13 @@
+🩸 Retic 3% with a hematocrit of 27%. What is the corrected reticulocyte count?
+
+Work it out before you swipe. Answer: 1.8%.
+1. 27 ÷ 45 = 0.6
+2. 3 × 0.6 = 1.8%
+3. RPI: 1.8 ÷ 2 days maturation = 0.9
+Anemia alone raises the retic %. RPI under 2 means the marrow isn’t keeping up.
+
+MedLab Basics has a reticulocyte calculator (absolute, corrected and RPI) and hematology sheets for the ASCP MLS.
+Save this for the MLS exam. 🔖
+MedLab Basics is on the App Store and Google Play.
+
+#medlab #mls #medicallaboratoryscientist #ascp #labtech

@@ -1,0 +1,13 @@
+🧪 Total cholesterol 220, HDL 40, triglycerides 200. What is the calculated LDL?
+
+Work it out before you swipe. Answer: 140 mg/dL.
+1. 200 ÷ 5 = 40 (VLDL estimate)
+2. 220 − 40 − 40 = 140 mg/dL
+3. Non-HDL = 220 − 40 = 180
+180 is the non-HDL. Friedewald fails at triglycerides of 400 or more, and the patient should be fasting.
+
+MedLab Basics has a Friedewald LDL and non-HDL calculator, plus clinical chemistry sheets for the ASCP MLS.
+Save this for the MLS exam. 🔖
+MedLab Basics is on the App Store and Google Play.
+
+#medlab #mls #medicallaboratoryscientist #ascp #labtech

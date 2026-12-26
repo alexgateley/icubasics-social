@@ -1,0 +1,12 @@
+⚗️ Blood gas sensors: what does the pO₂ electrode read, and what does the pCO₂ electrode read?
+
+Pick one before you swipe. Answer: pO₂ reads current, pCO₂ reads voltage.
+1. pO₂ (Clark): oxygen is reduced and current flows. Amperometric
+2. pCO₂ (Severinghaus): a pH electrode behind a membrane. Potentiometric
+The trap is swapping them. CO₂ is not reduced at the electrode: it changes the pH, and that is read as a voltage.
+
+MedLab Basics has a Question of the Day, with the reason for every answer choice, right and wrong.
+Save this for the MLS exam. 🔖
+MedLab Basics is on the App Store and Google Play.
+
+#medlab #mls #medicallaboratoryscientist #ascp #labtech

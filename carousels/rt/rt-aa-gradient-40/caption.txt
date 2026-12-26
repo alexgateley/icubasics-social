@@ -1,0 +1,13 @@
+🫁 Room air, PaO₂ 60, PaCO₂ 40, age 40. What is the A–a gradient?
+
+Work it out before you swipe. Answer: About 40: wide.
+1. PAO₂ = 0.21 × (760 − 47) − 40 ÷ 0.8 ≈ 100
+2. 100 − 60 = about 40
+3. Expected for age: 40 ÷ 4 + 4 = 14
+Wide gradient = a lung problem (V/Q mismatch, shunt, diffusion). Low PaO₂ with a normal gradient = hypoventilation.
+
+Respiratory Basics has an A–a gradient calculator that compares the result with the expected value for age.
+Save this for your boards. 🔖
+Respiratory Basics is on the App Store and Google Play.
+
+#respiratorytherapy #rtstudent #nbrc #respiratorytherapist #rrt

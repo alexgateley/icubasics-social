@@ -1,4 +1,10 @@
 {
   "2026-12-13": "rt-rsbi-100",
-  "2026-12-16": "rt-compliance-25"
+  "2026-12-16": "rt-compliance-25",
+  "2026-12-27": "rt-aa-gradient-40",
+  "2026-12-30": "rt-pbw-439",
+  "2027-01-01": "rt-auto-peep",
+  "2027-01-03": "rt-cannula-fio2",
+  "2027-01-06": "rt-vent-distress",
+  "2027-01-08": "rt-albuterol-peak"
 }

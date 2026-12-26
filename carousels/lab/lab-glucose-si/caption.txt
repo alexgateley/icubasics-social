@@ -1,0 +1,13 @@
+🧮 Glucose 90 mg/dL. What is that in mmol/L?
+
+Work it out before you swipe. Answer: 5.0 mmol/L.
+1. 90 mg/dL × 10 = 900 mg/L
+2. 900 ÷ 180 (glucose) = 5.0 mmol/L
+3. Shortcut: divide by 18
+Fasting 70–99 mg/dL is 3.9–5.5 mmol/L. Each test has its own factor: creatinine × 88.4 = µmol/L.
+
+MedLab Basics has a Lab Values page that switches the reference ranges between US and SI units.
+Save this for the MLS exam. 🔖
+MedLab Basics is on the App Store and Google Play.
+
+#medlab #mls #medicallaboratoryscientist #ascp #labtech
