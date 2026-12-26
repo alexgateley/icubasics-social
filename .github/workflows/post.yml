@@ -2,15 +2,11 @@ name: Post Question of the Day
 
 on:
   schedule:
-    # 7:00 AM America/Chicago is 12:00 UTC in summer and 13:00 UTC in winter. GitHub runs these
-    # hours late or not at all on a quiet repo, so a launch agent on Alex's Mac also kicks the
-    # workflow at 7:05 and 9:05 AM Chicago (see README). The script posts at the first run that
-    # lands at or after 7 AM Chicago and the marker in published*/ stops the later ones.
-    - cron: '7 12 * * *'
-    - cron: '7 13 * * *'
-    - cron: '37 13 * * *'
-    - cron: '7 15 * * *'
-    - cron: '7 17 * * *'
+    # Noon Chicago reel only (Alex 2026-12-25), with two late backups; the marker in published*/ stops repeats.
+    # Times are for winter (UTC-6).
+    - cron: '7 18 * * *'
+    - cron: '37 19 * * *'
+    - cron: '7 21 * * *'
   workflow_dispatch:
     inputs:
       brand:
@@ -41,7 +37,7 @@ jobs:
       fail-fast: false
       matrix:
         # ekg, np, pharm off since 2026-11-22: Alex says @ekgtechbasics, @npbasics and @pharmtechbasics are not working. Add them back here when they return.
-        brand: [icu, rn, medic, rt, er, ekg, np, pharm, lab]
+        brand: [icu, rn, medic] # the other accounts stay off (Alex 2026-12-25)
     # One job per account; the marker commit step below retries around the other job's push
     concurrency:
       group: post-${{ matrix.brand }}
@@ -123,26 +119,7 @@ jobs:
           PAGES_BASE_URL: https://alexgateley.github.io/icubasics-social
           POST_DATE: ${{ inputs.date }}
           DRY_RUN: ${{ inputs.dry_run }}
-          KIND: ${{ inputs.kind || 'qotd' }}
-        run: node scripts/publish.mjs
-
-      # GitHub's late-firing crons also try the noon explainer short (it posts only from noon Chicago,
-      # only on a scheduled date, and only once); the Mac kicks kind=short at noon and 2 PM Chicago
-      - name: Publish today's explainer short (scheduled runs)
-        if: github.event_name == 'schedule' && steps.creds.outputs.ready == 'true'
-        env:
-          BRAND: ${{ matrix.brand }}
-          PAGES_BASE_URL: https://alexgateley.github.io/icubasics-social
-          KIND: short
-        run: node scripts/publish.mjs
-
-      # The same backup for the afternoon series (posts only from 3 PM Chicago, on a scheduled date, once)
-      - name: Publish today's afternoon explainer short (scheduled runs)
-        if: github.event_name == 'schedule' && steps.creds.outputs.ready == 'true'
-        env:
-          BRAND: ${{ matrix.brand }}
-          PAGES_BASE_URL: https://alexgateley.github.io/icubasics-social
-          KIND: afternoon
+          KIND: ${{ inputs.kind || 'short' }}
         run: node scripts/publish.mjs
 
       # Runs even when a post failed: the carousel may have gone out before the Reel failed, and its
@@ -163,7 +140,8 @@ jobs:
       # Long-lived tokens last 60 days. Refresh weekly and store the new one, which needs a
       # fine-grained personal access token (GH_PAT) with "Secrets: write" on this repo.
       - name: Refresh the Instagram token (Sundays)
-        if: github.event_name == 'schedule' && steps.creds.outputs.ready == 'true'
+        # Off since 2026-12-25 (as few Instagram calls as possible). Tokens were last refreshed 2026-12-20: refresh by 2027-02-10.
+        if: false
         env:
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |

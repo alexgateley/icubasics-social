@@ -254,6 +254,10 @@ const SCHEDULED = {
 const EVENING_TEST_BRANDS = ['icu', 'rn', 'medic'];
 const eveningHour = (date) => (EVENING_TEST_BRANDS.includes(brand) && Number(date.slice(8, 10)) % 2 === 0 ? FEATURE_HOUR : 20);
 
+function allowedDates() {
+  try { return JSON.parse(fs.readFileSync('posting-window.json', 'utf8'))[brand] ?? []; } catch { return []; }
+}
+
 async function publishScheduled(kindName) {
   const { dir, label } = SCHEDULED[kindName];
   const now = localParts();
@@ -269,6 +273,8 @@ async function publishScheduled(kindName) {
   if (!fs.existsSync(schedulePath)) { console.log(`No ${label}s prepared for ${brand}.`); return; }
   const folder = JSON.parse(fs.readFileSync(schedulePath, 'utf8'))[date];
   if (!folder) { console.log(`No ${brand} ${label} scheduled for ${date}.`); return; }
+  // Alex 2026-12-25: only the accounts and dates in posting-window.json may post, and only the noon reel
+  if (!dryRun && !allowedDates().includes(date)) { console.log(`${brand} ${date} is not in posting-window.json; nothing posted.`); return; }
   const marker = path.join(publishedDir, `${date}-${kindName}.json`);
   if (fs.existsSync(marker)) { console.log(`${date} ${label} was already posted (${marker}).`); return; }
   if (!dryRun && (!token || !userId || !base)) fail('IG_ACCESS_TOKEN, IG_USER_ID and PAGES_BASE_URL must all be set');
@@ -346,7 +352,7 @@ async function publishCarousel() {
 async function publishNoon() {
   let failed = false;
   try { await publishScheduled('short'); } catch (e) { console.error(`ERROR (short): ${e.message}`); failed = true; }
-  try { await publishCarousel(); } catch (e) { console.error(`ERROR (carousel): ${e.message}`); failed = true; }
+  if (process.env.CAROUSELS_ON === '1') try { await publishCarousel(); } catch (e) { console.error(`ERROR (carousel): ${e.message}`); failed = true; }
   if (failed) process.exit(1);
 }
 
@@ -365,4 +371,6 @@ async function publishMorningAndToday() {
 }
 
 const mode = process.argv[2] ?? 'post';
+// Everything except the noon reel stays off (Alex 2026-12-22, restated 2026-12-25)
+if (mode === 'post' && !dryRun && kind !== 'short') { console.log(`${kind} posting is off; only the noon reel is on.`); process.exit(0); }
 (mode === 'refresh' ? refreshToken() : mode === 'check' ? checkAccess() : kind === 'short' ? publishNoon() : kind === 'carousel' ? publishCarousel() : SCHEDULED[kind] ? publishScheduled(kind) : publishMorningAndToday()).catch((e) => fail(e.message));
