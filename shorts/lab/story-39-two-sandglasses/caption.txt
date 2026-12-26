@@ -1,0 +1,9 @@
+The INR can look normal while a heparin drip is running too strong: many labs' INR tests have a heparin blocker built in.
+Heparin drip: watch the aPTT (many hospitals use an anti-Xa level instead).
+Warfarin: watch the INR.
+Check the test that matches the drug before any dose change. Your hospital's heparin protocol sets the test and the range.
+A normal INR never clears a heparin drip, and a very high heparin level can push the INR up too.
+
+More like this in MedLab Basics, on the App Store and Google Play.
+
+#medlab #medicallaboratoryscience #labtech #coagulation #hemostasis
