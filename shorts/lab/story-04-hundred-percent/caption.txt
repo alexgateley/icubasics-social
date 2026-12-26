@@ -1,0 +1,9 @@
+Why can the pulse ox read 100% in carbon monoxide poisoning?
+A standard pulse ox can't tell carbon monoxide from oxygen on hemoglobin.
+Headache, nausea, several people sick at one address, a heater running: think CO.
+Get everyone out, give high-flow oxygen, send a carboxyhemoglobin level.
+The level falls quickly once exposure ends, so a normal one doesn't rule it out.
+
+More like this in MedLab Basics, on the App Store and Google Play.
+
+#medlab #medicallaboratoryscience #cooximetry #carbonmonoxide #clinicalchemistry
