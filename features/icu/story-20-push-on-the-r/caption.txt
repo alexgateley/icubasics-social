@@ -1,0 +1,9 @@
+A synchronized shock is timed to the QRS so it cannot land near the peak of the T wave, where a shock can start ventricular fibrillation.
+Unstable fast rhythm with a pulse: sync on, a marker on every R, press and hold until it fires.
+Some machines stay in sync after a shock and others do not, so check before every shock. Know your own machine.
+The opposite trap: sync left on in VF. The machine waits for an R wave and may not fire.
+VF, pulseless VT, or a chaotic rhythm the machine cannot mark: sync off, defibrillate, then CPR at once.
+
+More like this in ICU Basics, on the App Store and Google Play.
+
+#icunurse #criticalcare #criticalcarenursing #icu #cardioversion

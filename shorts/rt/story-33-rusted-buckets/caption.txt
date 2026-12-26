@@ -1,0 +1,9 @@
+Cyanosis, a sat stuck near 85% that oxygen does not fix, and blood that looks chocolate brown: think methemoglobinemia.
+An oxidizing drug (benzocaine spray is the classic one; dapsone and nitrites too) changes the iron in hemoglobin so it cannot carry oxygen.
+The trap: a blood gas PaO2 can look normal or high. Co-oximetry gives the real level.
+Stop the drug, keep the oxygen on. Methylene blue IV (label dose 1 mg/kg over 5 to 30 minutes) treats symptomatic patients or high levels.
+Not in G6PD deficiency (hemolysis); other treatments exist. Boxed warning: serotonin syndrome with SSRIs, SNRIs, MAOIs and opioids.
+
+More like this in Respiratory Basics, on the App Store and Google Play.
+
+#respiratorytherapy #respiratorytherapist #rtstudent #pulseoximetry #methemoglobinemia
