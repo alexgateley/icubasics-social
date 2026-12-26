@@ -59,6 +59,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
+          # Everything except the old videos kept in this repo (several GB): the videos that post come from basics-social-videos
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp4
+            !/posts/
+            !/posts-rn/
+            !/posts-medic/
 
       - uses: actions/setup-node@v4
         with:
@@ -185,6 +194,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref }}
+          # Everything except the old videos kept in this repo (several GB): the videos that post come from basics-social-videos
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !*.mp4
+            !/posts/
+            !/posts-rn/
+            !/posts-medic/
       - uses: actions/setup-node@v4
         with:
           node-version: 22
