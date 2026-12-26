@@ -1,18 +1,26 @@
 {
- "_about": "Alex 2026-12-25: auto-posting back on for ONE noon reel a day, ICU, RN and Medic only. publish.mjs posts nothing outside these dates. The other days belong to the Dec 24-30 batch on Alex's Mac (com.basics.reels.dec24-30-2026.hosted).",
+ "_about": "Alex 2026-12-25: ONE noon reel a day, ICU, RN and Medic only. publish.mjs posts nothing outside these dates. The Mac batch (Reels-20261224-hosted) no longer posts for these three.",
  "icu": [
+  "2026-12-26",
   "2026-12-27",
+  "2026-12-28",
   "2026-12-29",
+  "2026-12-30",
   "2026-12-31"
  ],
  "rn": [
+  "2026-12-26",
   "2026-12-27",
+  "2026-12-28",
   "2026-12-29",
+  "2026-12-30",
   "2026-12-31"
  ],
  "medic": [
   "2026-12-26",
+  "2026-12-27",
   "2026-12-28",
+  "2026-12-29",
   "2026-12-30",
   "2026-12-31"
  ]

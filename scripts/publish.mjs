@@ -284,6 +284,7 @@ async function publishScheduled(kindName) {
   const urlFile = path.join(brandDir, folder, 'video_url.txt');
   const video_url = fs.existsSync(urlFile) ? fs.readFileSync(urlFile, 'utf8').trim() : `${base}/${brandDir}/${folder}/reel.mp4`;
   const params = { media_type: 'REELS', video_url, caption, share_to_feed: 'true' };
+  if (fs.existsSync(path.join(brandDir, folder, 'ai.txt'))) params.is_ai_generated = 'true'; // Instagram's AI label
   // Cover: this repo's own Pages site stopped deploying on Nov 28 (over 12 GB), so a cover added since then is not
   // online here. Use the cover hosted beside the video (<video>.jpg in basics-social-videos) when there is one, then
   // this repo's copy; if neither answers, post without a cover (Instagram picks a frame) rather than fail the post.
