@@ -1,0 +1,9 @@
+An early beat is read in two steps: is there an early P wave in front of it, and is the QRS narrow or wide?
+PAC: an early P wave of a different shape, usually a narrow QRS, and a pause shorter than two normal beats.
+PVC: no P wave in front, a wide QRS with the T wave pointing the opposite way, and usually a full pause.
+The trap: a very early PAC can conduct wide. Look for its P wave hiding in the T wave before it, which looks peaked or double-humped.
+Most early beats are harmless. Check the patient, and report frequent or new ones, pairs, runs, or symptoms. Three or more fast, wide beats in a row are V-tach until proven otherwise.
+
+More like this in NP Basics, on the App Store and Google Play.
+
+#nursepractitioner #npstudent #primarycare #fnp #pvc

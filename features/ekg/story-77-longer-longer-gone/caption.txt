@@ -1,0 +1,9 @@
+The PR interval lengthens beat by beat until one P wave has no QRS after it. Then it resets. That is Wenckebach, second-degree AV block type I.
+It is usually benign and at the AV node: check for symptoms, look for drugs that slow the node, and report it.
+Its twin, type II (Mobitz II): the PR stays the same, then a beat drops without warning. The block is below the AV node and can become complete heart block.
+Report type II at once: it needs monitoring with pacing ready.
+Measure every PR before the dropped beat. When every second P wave is dropped (2 to 1 block), one short strip often cannot tell you which type it is, so report that as well.
+
+More like this in EKG Tech Basics, on the App Store and Google Play.
+
+#ekg #ecg #ekgtechnician #telemetry #wenckebach

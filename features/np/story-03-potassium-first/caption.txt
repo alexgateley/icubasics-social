@@ -1,0 +1,9 @@
+Why check potassium before starting insulin in DKA?
+Insulin moves potassium into the cells, so a normal-looking level can fall fast.
+Under 3.5 mEq/L: replace potassium first, and insulin waits. Fluids keep running.
+Normal: potassium goes into the fluids once urine output is confirmed, with rechecks.
+3.5 is the 2024 consensus number. Some older protocols say 3.3, so follow yours.
+
+More like this in NP Basics, on the App Store and Google Play.
+
+#nursepractitioner #npstudent #endocrinology #dka #acutecare
