@@ -2,14 +2,20 @@ name: Post Question of the Day
 
 on:
   schedule:
-    # Noon, 3 PM and 6 PM Chicago reels (Alex 2026-12-25), each with late backups; the marker in published*/ stops
-    # repeats and the script waits for each slot's hour. Times are for winter (UTC-6).
+    # Two storybook Reels a day (noon and evening Chicago) and a carousel at 3 PM on carousel days (Alex 2026-12-26), each
+    # with late backups because GitHub's timer runs late; the marker in published*/ stops repeats and the script waits for
+    # each slot's hour (evening is 6 PM or 8 PM, see eveningHour). Times are for winter (UTC-6).
     - cron: '7 18 * * *'
+    - cron: '47 18 * * *'
     - cron: '37 19 * * *'
     - cron: '7 21 * * *'
+    - cron: '47 21 * * *'
     - cron: '37 22 * * *'
     - cron: '7 0 * * *'
-    - cron: '37 1 * * *'
+    - cron: '47 0 * * *'
+    - cron: '7 2 * * *'
+    - cron: '37 2 * * *'
+    - cron: '37 3 * * *'
   workflow_dispatch:
     inputs:
       brand:
@@ -38,9 +44,9 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      max-parallel: 3 # a few accounts at a time: gentle on Instagram's API and on the marker pushes below
       matrix:
-        # ekg, np, pharm off since 2026-11-22: Alex says @ekgtechbasics, @npbasics and @pharmtechbasics are not working. Add them back here when they return.
-        brand: [icu, rn, medic, er] # the other accounts stay off (Alex 2026-12-25)
+        brand: [icu, rn, medic, rt, er, ekg, np, pharm, lab] # all nine since 2026-12-26 (Alex)
     # One job per account; the marker commit step below retries around the other job's push
     concurrency:
       group: post-${{ matrix.brand }}
@@ -123,10 +129,10 @@ jobs:
           POST_DATE: ${{ inputs.date }}
           DRY_RUN: ${{ inputs.dry_run }}
           KIND: ${{ inputs.kind || 'short' }}
-        # A scheduled run tries all three reel slots; a manual run posts only the kind picked
+        # A scheduled run tries all three slots; a manual run posts only the kind picked
         run: |
           if [ "$GITHUB_EVENT_NAME" = schedule ]; then
-            bad=0; for k in short afternoon feature; do KIND=$k node scripts/publish.mjs || bad=1; done; exit $bad
+            bad=0; for k in short carousel feature; do KIND=$k node scripts/publish.mjs || bad=1; done; exit $bad
           fi
           node scripts/publish.mjs
 
@@ -139,11 +145,11 @@ jobs:
           git config user.email "icubasics-bot@users.noreply.github.com"
           git add published published-* 2>/dev/null || true
           git commit -m "Posted ${{ matrix.brand }} $(date -u +%F)" || { echo "Nothing new to record"; exit 0; }
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8; do
             git pull --rebase -q origin main && git push -q && exit 0
-            sleep $((i * 5))
+            sleep $((i * 4 + RANDOM % 6))
           done
-          echo "::error::Could not push the marker after 5 attempts"; exit 1
+          echo "::error::Could not push the marker after 8 attempts"; exit 1
 
       # Long-lived tokens last 60 days. Refresh weekly and store the new one, which needs a
       # fine-grained personal access token (GH_PAT) with "Secrets: write" on this repo.
@@ -238,8 +244,8 @@ jobs:
           git config user.email "icubasics-bot@users.noreply.github.com"
           git add published published-* 2>/dev/null || true
           git commit -m "Posted ${{ inputs.brand }} $(date -u +%F)" || { echo "Nothing new to record"; exit 0; }
-          for i in 1 2 3 4 5; do
+          for i in 1 2 3 4 5 6 7 8; do
             git pull --rebase -q origin main && git push -q && exit 0
-            sleep $((i * 5))
+            sleep $((i * 4 + RANDOM % 6))
           done
-          echo "::error::Could not push the marker after 5 attempts"; exit 1
+          echo "::error::Could not push the marker after 8 attempts"; exit 1

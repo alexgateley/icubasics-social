@@ -1,14 +1,19 @@
 {
- "_about": "Alex 2026-12-25: back on the previous posting schedule (noon, 3 PM and 6 PM Chicago reels) for these accounts, older reels only. publish.mjs posts for no other account and never posts a folder starting with new- (he rejected those reels).",
+ "_about": "Alex 2026-12-26: fresh start. Every account posts the new storybook Reels at noon (short) and in the evening (feature), two a day, and app-feature carousels three times a week (carousel). The old queue is gone. publish.mjs posts for no other account or kind and never posts a folder starting with new-.",
  "brands": [
   "icu",
   "rn",
   "medic",
-  "er"
+  "rt",
+  "er",
+  "ekg",
+  "np",
+  "pharm",
+  "lab"
  ],
  "kinds": [
   "short",
-  "afternoon",
-  "feature"
+  "feature",
+  "carousel"
  ]
 }

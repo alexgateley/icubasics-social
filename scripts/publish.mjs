@@ -51,7 +51,7 @@ const AFTERNOON_HOUR = 15;
 const featuresDir = `features/${brand}`;
 
 const fail = (msg) => { console.error(`ERROR: ${msg}`); process.exit(1); };
-// The Instagram accounts this job posts for (rt is @respiratorytherapybasics, added 2026-11-15; er is @theerbasics, added 2026-11-17; ekg @ekgtechbasics, np @npbasics, pharm @pharmtechbasics, lab @medlabbasics, added 2026-11-18)
+// The Instagram accounts this job posts for (rt is @therespiratorybasics since 2026-12-26; the old @respiratorytherapybasics is gone; er is @theerbasics, added 2026-11-17; ekg @ekgtechbasics, np @npbasics, pharm @pharmtechbasics, lab @medlabbasics, added 2026-11-18)
 const BRANDS = ['icu', 'rn', 'medic', 'rt', 'er', 'ekg', 'np', 'pharm', 'lab'];
 if (!BRANDS.includes(brand)) fail(`Unknown BRAND '${brand}' (one of ${BRANDS.join(', ')})`);
 // Instagram allows at most 5 hashtags per post (since Dec 2025); keep the first 5 if a caption has more
@@ -315,7 +315,8 @@ async function publishScheduled(kindName) {
 // a date to a folder with caption.txt and slides.txt (one image URL per line, 1080x1350 JPEGs hosted in
 // basics-social-videos, since this repo's Pages site no longer deploys). They post inside the noon short run, so no
 // extra workflow runs or API jobs; KIND=carousel posts one on its own (manual runs).
-const CAROUSEL_HOUR = 12;
+// Since 2026-12-26: three a week (Sunday, Wednesday, Friday) from 3 PM Chicago, in the scheduled runs of post.yml.
+const CAROUSEL_HOUR = 15;
 async function publishCarousel() {
   const now = localParts();
   const date = forcedDate || now.date;
@@ -325,6 +326,7 @@ async function publishCarousel() {
   if (!fs.existsSync(schedulePath)) { console.log(`No carousels prepared for ${brand}.`); return; }
   const folder = JSON.parse(fs.readFileSync(schedulePath, 'utf8'))[date];
   if (!folder) { console.log(`No ${brand} carousel scheduled for ${date}.`); return; }
+  if (!dryRun && !postingAllowed('carousel', folder)) { console.log(`${brand} carousel ${date} (${folder}) is not allowed by posting-window.json; nothing posted.`); return; }
   const marker = path.join(publishedDir, `${date}-carousel.json`);
   if (fs.existsSync(marker)) { console.log(`${date} carousel was already posted (${marker}).`); return; }
   if (!dryRun && (!token || !userId)) fail('IG_ACCESS_TOKEN and IG_USER_ID must both be set');
@@ -375,6 +377,6 @@ async function publishMorningAndToday() {
 }
 
 const mode = process.argv[2] ?? 'post';
-// Question posts and carousels stay off (Alex 2026-12-22, restated 2026-12-25)
-if (mode === 'post' && !dryRun && !SCHEDULED[kind]) { console.log(`${kind} posting is off.`); process.exit(0); }
+// Question posts stay off (Alex 2026-12-22, restated 2026-12-25); carousels are back on since 2026-12-26 (posting-window.json)
+if (mode === 'post' && !dryRun && !SCHEDULED[kind] && kind !== 'carousel') { console.log(`${kind} posting is off.`); process.exit(0); }
 (mode === 'refresh' ? refreshToken() : mode === 'check' ? checkAccess() : kind === 'short' ? publishNoon() : kind === 'carousel' ? publishCarousel() : SCHEDULED[kind] ? publishScheduled(kind) : publishMorningAndToday()).catch((e) => fail(e.message));

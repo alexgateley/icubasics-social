@@ -56,7 +56,7 @@ for (const slot of SLOTS) {
 
 // STAGE
 let staged = 0;
-for (const p of toStage) {
+for (const p of process.argv.includes('--no-stage') ? [] : toStage) {
   const src = JSON.parse(fs.readFileSync(p.srcFile, 'utf8'));
   if (!fs.existsSync(src.video)) { console.error(`MISSING source for ${p.slot}/${p.brand}/${p.folder} (${p.date}): ${src.video}`); continue; }
   let name = src.name || `${p.folder}.mp4`;
