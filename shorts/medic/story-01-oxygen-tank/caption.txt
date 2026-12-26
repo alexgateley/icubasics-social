@@ -1,0 +1,9 @@
+How long will an oxygen E cylinder last?
+psi × 0.28 ÷ liter flow = minutes to empty.
+500 psi at 15 L/min is about 9 minutes, and under 6 if you keep 200 psi in reserve.
+Count the wait, the scan and the way back.
+Other cylinder sizes use a different number, and your policy sets the reserve.
+
+More like this in Medic Basics, on the App Store and Google Play.
+
+#paramedic #ems #emt #oxygentherapy #patienttransport
