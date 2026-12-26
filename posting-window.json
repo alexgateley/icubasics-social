@@ -1,27 +1,14 @@
 {
- "_about": "Alex 2026-12-25: ONE noon reel a day, ICU, RN and Medic only. publish.mjs posts nothing outside these dates. The Mac batch (Reels-20261224-hosted) no longer posts for these three.",
- "icu": [
-  "2026-12-26",
-  "2026-12-27",
-  "2026-12-28",
-  "2026-12-29",
-  "2026-12-30",
-  "2026-12-31"
+ "_about": "Alex 2026-12-25: back on the previous posting schedule (noon, 3 PM and 6 PM Chicago reels) for these accounts, older reels only. publish.mjs posts for no other account and never posts a folder starting with new- (he rejected those reels).",
+ "brands": [
+  "icu",
+  "rn",
+  "medic",
+  "er"
  ],
- "rn": [
-  "2026-12-26",
-  "2026-12-27",
-  "2026-12-28",
-  "2026-12-29",
-  "2026-12-30",
-  "2026-12-31"
- ],
- "medic": [
-  "2026-12-26",
-  "2026-12-27",
-  "2026-12-28",
-  "2026-12-29",
-  "2026-12-30",
-  "2026-12-31"
+ "kinds": [
+  "short",
+  "afternoon",
+  "feature"
  ]
 }

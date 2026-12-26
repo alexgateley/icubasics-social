@@ -254,8 +254,11 @@ const SCHEDULED = {
 const EVENING_TEST_BRANDS = ['icu', 'rn', 'medic'];
 const eveningHour = (date) => (EVENING_TEST_BRANDS.includes(brand) && Number(date.slice(8, 10)) % 2 === 0 ? FEATURE_HOUR : 20);
 
-function allowedDates() {
-  try { return JSON.parse(fs.readFileSync('posting-window.json', 'utf8'))[brand] ?? []; } catch { return []; }
+function postingAllowed(kindName, folder) {
+  try {
+    const w = JSON.parse(fs.readFileSync('posting-window.json', 'utf8'));
+    return w.brands.includes(brand) && w.kinds.includes(kindName) && !folder.startsWith('new-');
+  } catch { return false; }
 }
 
 async function publishScheduled(kindName) {
@@ -273,8 +276,8 @@ async function publishScheduled(kindName) {
   if (!fs.existsSync(schedulePath)) { console.log(`No ${label}s prepared for ${brand}.`); return; }
   const folder = JSON.parse(fs.readFileSync(schedulePath, 'utf8'))[date];
   if (!folder) { console.log(`No ${brand} ${label} scheduled for ${date}.`); return; }
-  // Alex 2026-12-25: only the accounts and dates in posting-window.json may post, and only the noon reel
-  if (!dryRun && !allowedDates().includes(date)) { console.log(`${brand} ${date} is not in posting-window.json; nothing posted.`); return; }
+  // Only the accounts and slots in posting-window.json may post (Alex 2026-12-25)
+  if (!dryRun && !postingAllowed(kindName, folder)) { console.log(`${brand} ${kindName} ${date} (${folder}) is not allowed by posting-window.json; nothing posted.`); return; }
   const marker = path.join(publishedDir, `${date}-${kindName}.json`);
   if (fs.existsSync(marker)) { console.log(`${date} ${label} was already posted (${marker}).`); return; }
   if (!dryRun && (!token || !userId || !base)) fail('IG_ACCESS_TOKEN, IG_USER_ID and PAGES_BASE_URL must all be set');
@@ -372,6 +375,6 @@ async function publishMorningAndToday() {
 }
 
 const mode = process.argv[2] ?? 'post';
-// Everything except the noon reel stays off (Alex 2026-12-22, restated 2026-12-25)
-if (mode === 'post' && !dryRun && kind !== 'short') { console.log(`${kind} posting is off; only the noon reel is on.`); process.exit(0); }
+// Question posts and carousels stay off (Alex 2026-12-22, restated 2026-12-25)
+if (mode === 'post' && !dryRun && !SCHEDULED[kind]) { console.log(`${kind} posting is off.`); process.exit(0); }
 (mode === 'refresh' ? refreshToken() : mode === 'check' ? checkAccess() : kind === 'short' ? publishNoon() : kind === 'carousel' ? publishCarousel() : SCHEDULED[kind] ? publishScheduled(kind) : publishMorningAndToday()).catch((e) => fail(e.message));

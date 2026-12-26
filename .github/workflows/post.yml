@@ -2,11 +2,14 @@ name: Post Question of the Day
 
 on:
   schedule:
-    # Noon Chicago reel only (Alex 2026-12-25), with two late backups; the marker in published*/ stops repeats.
-    # Times are for winter (UTC-6).
+    # Noon, 3 PM and 6 PM Chicago reels (Alex 2026-12-25), each with late backups; the marker in published*/ stops
+    # repeats and the script waits for each slot's hour. Times are for winter (UTC-6).
     - cron: '7 18 * * *'
     - cron: '37 19 * * *'
     - cron: '7 21 * * *'
+    - cron: '37 22 * * *'
+    - cron: '7 0 * * *'
+    - cron: '37 1 * * *'
   workflow_dispatch:
     inputs:
       brand:
@@ -37,7 +40,7 @@ jobs:
       fail-fast: false
       matrix:
         # ekg, np, pharm off since 2026-11-22: Alex says @ekgtechbasics, @npbasics and @pharmtechbasics are not working. Add them back here when they return.
-        brand: [icu, rn, medic] # the other accounts stay off (Alex 2026-12-25)
+        brand: [icu, rn, medic, er] # the other accounts stay off (Alex 2026-12-25)
     # One job per account; the marker commit step below retries around the other job's push
     concurrency:
       group: post-${{ matrix.brand }}
@@ -120,7 +123,12 @@ jobs:
           POST_DATE: ${{ inputs.date }}
           DRY_RUN: ${{ inputs.dry_run }}
           KIND: ${{ inputs.kind || 'short' }}
-        run: node scripts/publish.mjs
+        # A scheduled run tries all three reel slots; a manual run posts only the kind picked
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then
+            bad=0; for k in short afternoon feature; do KIND=$k node scripts/publish.mjs || bad=1; done; exit $bad
+          fi
+          node scripts/publish.mjs
 
       # Runs even when a post failed: the carousel may have gone out before the Reel failed, and its
       # marker must be saved or the next run would post it again
