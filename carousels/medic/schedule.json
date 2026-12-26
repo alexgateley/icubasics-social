@@ -1,4 +1,10 @@
 {
   "2026-12-13": "medic-gcs-12",
-  "2026-12-16": "medic-parkland-8000"
+  "2026-12-16": "medic-parkland-8000",
+  "2026-12-27": "medic-o2-cylinder-19",
+  "2026-12-30": "medic-apgar-7",
+  "2027-01-01": "medic-wenckebach",
+  "2027-01-03": "medic-epi-im",
+  "2027-01-06": "medic-opioid-vent",
+  "2027-01-08": "medic-tourniquet"
 }

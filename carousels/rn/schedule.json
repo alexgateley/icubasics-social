@@ -1,4 +1,10 @@
 {
   "2026-12-13": "rn-abg-rome",
-  "2026-12-16": "rn-drip-rate-31"
+  "2026-12-16": "rn-drip-rate-31",
+  "2026-12-27": "rn-isolation-cdiff",
+  "2026-12-30": "rn-priority-postop",
+  "2027-01-01": "rn-lab-swipe-k",
+  "2027-01-03": "rn-case-delirium",
+  "2027-01-06": "rn-digoxin-hold",
+  "2027-01-08": "rn-review-tomorrow"
 }

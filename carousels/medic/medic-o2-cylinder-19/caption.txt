@@ -1,0 +1,13 @@
+🟢 D cylinder at 2,000 psi, non-rebreather at 15 L/min. How long will it last?
+
+Work it out before you swipe. Answer: About 19 min.
+1. 2,000 − 200 = 1,800 psi
+2. D constant 0.16: 1,800 × 0.16 = 288 L
+3. 288 ÷ 15 = about 19 min
+21 forgets the 200 psi residual. An E tank (0.28) at the same pressure lasts about 34 minutes.
+
+Medic Basics has an oxygen cylinder duration calculator with every tank constant, plus airway and equipment sheets.
+Save this for your next transport. 🔖
+Medic Basics is on the App Store and Google Play.
+
+#paramedic #nremt #emsstudent #paramedicschool #ems

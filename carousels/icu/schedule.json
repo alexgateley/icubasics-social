@@ -1,4 +1,10 @@
 {
   "2026-12-13": "icu-norepi-math-light",
-  "2026-12-16": "icu-pf-ratio-160"
+  "2026-12-16": "icu-pf-ratio-160",
+  "2026-12-27": "icu-svr-580",
+  "2026-12-30": "icu-rass-minus3",
+  "2027-01-01": "icu-dicrotic-notch",
+  "2027-01-03": "icu-hyperk-calcium",
+  "2027-01-06": "icu-swan-float",
+  "2027-01-08": "icu-nitroprusside-cyanide"
 }

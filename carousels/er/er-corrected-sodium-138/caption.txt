@@ -1,0 +1,13 @@
+🍬 DKA: sodium 130, glucose 600. What is the corrected sodium?
+
+Work it out before you swipe. Answer: 138.
+1. 600 − 100 = 500
+2. 500 ÷ 100 × 1.6 = 8
+3. 130 + 8 = 138 mEq/L
+Glucose pulls water out of the cells and dilutes the sodium. Use the corrected value to pick the IV fluid in DKA and HHS.
+
+ER Basics has a corrected sodium calculator, one of 148 calculators, plus study sheets on the endocrine emergencies the CEN tests.
+Save this for your next DKA. 🔖
+ER Basics is on the App Store and Google Play.
+
+#ernurse #emergencynursing #cen #nursing #ernursing

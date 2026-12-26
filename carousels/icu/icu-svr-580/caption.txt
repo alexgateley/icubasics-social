@@ -1,0 +1,14 @@
+🫀 MAP 60, CVP 2, cardiac output 8. What is the SVR, and what kind of shock is it?
+
+Work it out before you swipe. Answer: 580: distributive (septic).
+1. 60 − 2 = 58
+2. 58 × 80 = 4,640
+3. 4,640 ÷ 8 = 580 dyn·s/cm⁵
+4. Normal 800–1200: low, so vasodilated
+High CO with a low SVR is warm, vasodilatory shock: sepsis, anaphylaxis, neurogenic. Cardiogenic and hypovolemic run a high SVR.
+
+ICU Basics has an SVR calculator that reads the number for you, plus hemodynamic normals and a Shock Types at a Glance sheet.
+Save this for your next Swan. 🔖
+ICU Basics is on the App Store and Google Play.
+
+#icunurse #criticalcarenursing #ccrn #nursingschool #icu
