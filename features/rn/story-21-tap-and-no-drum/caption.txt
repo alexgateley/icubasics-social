@@ -1,0 +1,8 @@
+Pacer spikes with no beat after them are loss of capture: the pacemaker fired and the heart did not respond.
+Check the patient and the pulse first, and call for help. No pulse: start CPR.
+On a temporary pacer: raise the output until each spike captures, check every connection and the battery, and have transcutaneous pacing ready.
+Common causes are a moved wire, a rising threshold, high potassium and a fading battery. A permanent pacemaker needs the device team.
+
+More like this in RN Basics, on the App Store and Google Play.
+
+#nursingschool #nursingstudent #newgradnurse #medsurg #pacemaker

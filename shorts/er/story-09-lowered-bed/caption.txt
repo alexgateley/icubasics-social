@@ -1,0 +1,9 @@
+Arterial line reading changed after the bed moved? Check the transducer level.
+Too high reads falsely low. Too low reads falsely high.
+The error is about 7.5 mmHg for every 10 cm.
+Level it at the phlebostatic axis: 4th intercostal space, mid-axillary line.
+Look at the patient too. Still low after you re-level? It's real, so treat it.
+
+More like this in ER Basics, on the App Store and Google Play.
+
+#emergencynursing #ernurse #arterialline #criticalcare #bloodpressure
